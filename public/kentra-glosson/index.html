@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FalcoTech Education | Η μάθηση συνεχίζεται και μετά το μάθημα</title>
+  <meta name="description" content="Καθημερινές ασκήσεις για κάθε μαθητή, με βάση την ύλη που διδάχθηκε και τα δικά του λάθη. Για κέντρα ξένων γλωσσών.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../brand/favicon-180.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Ρυθμίσεις μόνο για αυτή τη σελίδα */
+    :root { --section-gap: 84px; --text-muted: #71717a; }
+    .hero { padding: 120px 0 72px; text-align: left; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+    .hero-grid > *, .sample-grid > *, .contact-layout > * { min-width: 0; }
+    .hero h1 { font-size: 48px; }
+    .hero-sub { margin: 0 0 32px; max-width: 520px; }
+    .hero-actions { justify-content: flex-start; align-items: center; margin-bottom: 0; flex-wrap: wrap; }
+    .section-header { margin-bottom: 40px; }
+    .section-callout { margin-top: 32px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+
+    /* Κάρτες δειγμάτων */
+    .sample { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 8px 32px rgba(37, 99, 235, 0.06); }
+    .sample-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--accent-light); font-size: 13px; color: var(--text-secondary); }
+    .sample-bar strong { font-size: 13px; }
+    .sample-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.4px; color: var(--accent); background: var(--white); border: 1px solid var(--accent-border); border-radius: var(--radius-full); padding: 2px 10px; white-space: nowrap; }
+    .sample-body { padding: 24px; }
+    .sample-body h3 { font-size: 18px; margin-bottom: 4px; }
+    .sample-body .muted { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .q-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .q-list li { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; color: var(--text); line-height: 1.5; }
+    .q-list li small { display: block; font-size: 12px; color: var(--accent); margin-top: 2px; font-weight: 600; }
+    .q-again { border-color: var(--accent-border) !important; background: var(--accent-light); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .hero-stats div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--white); min-width: 0; }
+    .hero-stats strong { display: block; font-size: 15px; }
+    .hero-stats span { font-size: 12px; color: var(--text-muted); }
+
+    .sample-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+    .sample-stack { display: flex; flex-direction: column; gap: 24px; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .mini-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 0 8px 8px 0; border-bottom: 1px solid var(--border); }
+    .mini-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); color: var(--text); }
+    .mini-table td.it { font-weight: 600; }
+    .verb-box { margin-top: 16px; border: 1px solid var(--accent-border); background: var(--accent-light); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; color: var(--text); }
+    .report-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text); }
+    .report-row:last-child { border-bottom: none; }
+    .report-row strong { white-space: nowrap; }
+    .report-row span { color: var(--text-secondary); text-align: right; }
+    .sample-note { font-size: 13px; color: var(--text-muted); margin-top: 16px; text-align: center; }
+
+    /* Διαδραστικό demo */
+    .dq { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .dq p.q { font-size: 15px; color: var(--text); font-weight: 600; margin-bottom: 10px; }
+    .dq p.q span { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opts button { font-family: var(--font); font-size: 14px; padding: 8px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-hover); background: var(--white); color: var(--text); cursor: pointer; transition: all var(--transition); }
+    .opts button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .opts button:disabled { cursor: default; }
+    .opts button.ok { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 600; }
+    .opts button.bad { background: var(--red-bg); border-color: var(--red-border); color: #991b1b; }
+    .fb { font-size: 13px; margin-top: 8px; color: var(--text-secondary); line-height: 1.55; }
+    .fb:empty { display: none; }
+    .fb strong { display: block; }
+    .fb.ok strong { color: #166534; }
+    .fb.bad strong { color: #991b1b; }
+    .fb .why { display: block; margin-top: 4px; color: var(--text); }
+    .demo-score { font-weight: 700; color: var(--accent); font-size: 13px; }
+    .demo-summary { display: none; border-radius: var(--radius); background: var(--accent-light); border: 1px solid var(--accent-border); padding: 12px 14px; font-size: 14px; color: var(--text); margin-bottom: 12px; }
+    .demo-summary.show { display: block; }
+    .demo-reset { font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: none; cursor: pointer; padding: 0; }
+
+    /* Οφέλη για το κέντρο */
+    .owner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .owner-card { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 24px; }
+    .owner-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .owner-card p { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+    .owner-note { font-size: 14px; color: var(--text-secondary); margin-top: 24px; text-align: center; }
+
+    /* Τι δεν είναι, μέσα στην ενότητα της υπηρεσίας */
+    .not-row { margin-top: 32px; text-align: center; }
+    .not-row h3 { font-size: 18px; margin-bottom: 14px; }
+    .not-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .not-chips li { font-size: 14px; color: var(--text); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-full); padding: 6px 14px; }
+    .not-chips li span { color: var(--red-text); font-weight: 700; margin-right: 6px; }
+
+    /* Δεδομένα */
+    .trust-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .trust-list li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; font-size: 15px; line-height: 1.6; }
+    .trust-list li strong { display: block; margin-bottom: 4px; }
+
+    /* Πιλότος σε μπλε */
+    .pilot-block { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid var(--accent-border); }
+    .pilot-label { background: var(--accent); color: var(--white); }
+    .pilot-price { color: var(--accent); font-size: inherit; }
+
+    /* Συχνές ερωτήσεις */
+    .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq details { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+    .faq summary { cursor: pointer; font-size: 16px; font-weight: 600; color: var(--text); }
+    .faq details p, .faq details ul { font-size: 15px; margin-top: 10px; line-height: 1.6; }
+    .faq details ul { padding-left: 20px; }
+
+    .form-privacy { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 8px; }
+    .form-privacy a { color: var(--accent); text-decoration: underline; }
+    .optional { font-weight: 400; color: var(--text-muted); }
+    .form-row > *, .field input, .field textarea { min-width: 0; }
+    .field input { width: 100%; }
+    /* Το footer κρατά την αντίθεση του υπόλοιπου site */
+    .footer { color: #a1a1aa; }
+    .footer-brand > p, .footer-legal-info p { color: #a1a1aa; }
+
+    @media (max-width: 1024px) {
+      .owner-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      :root { --section-gap: 40px; }
+      .hero { padding: 96px 0 40px; }
+      .hero h1 { font-size: 32px; }
+      .hero-sub { margin-bottom: 24px; }
+      .hero-actions { flex-direction: row; align-items: center; }
+      .hero-grid, .sample-grid, .trust-list { grid-template-columns: 1fr; }
+      .hero-grid { gap: 24px; }
+      .hero .sample { display: none; }
+      .hero-stats { margin-top: 0; }
+      .section-header { margin-bottom: 24px; }
+      .section-callout { margin-top: 20px; }
+      .flow-arrow { display: none; }
+      .flow-card { padding: 12px 16px; text-align: left; }
+      .flow-title { margin-bottom: 2px; }
+      .contact-links { display: none; }
+      .flow-num { display: none; }
+      .sample-body { padding: 16px; }
+      .sample-stack { gap: 16px; }
+      .owner-grid { gap: 12px; }
+      .owner-card { padding: 16px; }
+      .owner-card h3 { font-size: 15px; margin-bottom: 4px; }
+      .owner-card p { font-size: 13px; line-height: 1.5; }
+      .trust-list { gap: 10px; }
+      .trust-list li { padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+      .step-card { padding: 20px; }
+      .section--pilot { padding: 40px 0; }
+      .pilot-block { padding: 32px 20px; }
+      .faq details { padding: 14px 16px; }
+      .step-card { padding: 16px; }
+      .step-num { font-size: 20px; margin-bottom: 6px; }
+      .step-card h3 { margin-bottom: 4px; }
+      .footer { padding: 40px 0 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .contact-layout { gap: 24px; }
+      .field textarea { min-height: 72px; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      .owner-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .owner-card { padding: 14px; }
+      .owner-card h3 { font-size: 14px; }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+      .hero-stats div { padding: 4px 10px; border-radius: var(--radius-full); }
+      .hero-stats strong { display: inline; font-size: 13px; }
+      .hero-stats span { font-size: 12px; margin-left: 4px; }
+      .contact-form { padding: 20px; }
+    }
+    @media (max-width: 359px) {
+      .owner-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-container">
+      <a href="/" class="nav-logo">
+        <img src="../brand/logo-trimmed.png" alt="FalcoTech logo" class="logo-img">
+        <span><strong>Falco</strong>Tech</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">Η υπηρεσία</a>
+        <a href="#demo">Demo</a>
+        <a href="#owner">Για το κέντρο</a>
+        <a href="#faq">Συχνές ερωτήσεις</a>
+        <a href="#contact" class="nav-cta">Επικοινωνία</a>
+      </div>
+      <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Μενού">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="mobile-menu">
+      <a href="#how-it-works">Η υπηρεσία</a>
+      <a href="#demo">Demo</a>
+      <a href="#owner">Για το κέντρο</a>
+      <a href="#faq">Συχνές ερωτήσεις</a>
+      <a href="#contact">Επικοινωνία</a>
+    </div>
+  </nav>
+
+  <main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">FalcoTech Education · Για κέντρα ξένων γλωσσών</span>
+        <h1>Η μάθηση συνεχίζεται και μετά το μάθημα.</h1>
+        <p class="hero-sub">
+          Καθημερινές ασκήσεις για κάθε μαθητή, με βάση την ύλη που διδάχθηκε
+          και <strong>τα δικά του λάθη</strong>. Με περίπου 10 λεπτά προετοιμασίας
+          την εβδομάδα από τον καθηγητή.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Ξεκινήστε δωρεάν</a>
+          <a href="#demo" class="btn btn-ghost">Δοκιμάστε το demo ↓</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sample" aria-label="Δείγμα καθημερινού email">
+          <div class="sample-bar"><strong>Η καθημερινή επανάληψη · 07:30</strong><span class="sample-tag">Δείγμα</span></div>
+          <div class="sample-body">
+            <h3>Buongiorno!</h3>
+            <p class="muted">Ιταλικά A1 · Μάθημα 02 · 8 ερωτήσεις</p>
+            <ol class="q-list">
+              <li>Συμπλήρωσε: Io ___ 25 anni. (avere)</li>
+              <li class="q-again">Ποιος είναι ο πληθυντικός του «l'albergo»;<small>Επανάληψη προηγούμενου λάθους</small></li>
+            </ol>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10 λεπτά</strong><span>μελέτη τη μέρα</span></div>
+          <div><strong>Χωρίς εφαρμογή</strong><span>απευθείας στο email</span></div>
+          <div><strong>Κάθε εβδομάδα</strong><span>αναφορά στον καθηγητή</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-sm">Το πρόβλημα</span>
+        <h2>Τι γίνεται ανάμεσα σε δύο μαθήματα;</h2>
+      </div>
+
+      <div class="flow-cards">
+        <div class="flow-card">
+          <div class="flow-num">1</div>
+          <p class="flow-title">Μάθημα την Τρίτη</p>
+          <p class="flow-meta">Νέο λεξιλόγιο, νέα γραμματική.</p>
+        </div>
+        <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="flow-card">
+          <div class="flow-num">2</div>
+          <p class="flow-title">Καμία επανάληψη μέχρι την Πέμπτη</p>
+          <p class="flow-meta">Δουλειά, σχολείο, το βιβλίο μένει στην τσάντα.</p>
+        </div>
+        <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="flow-card flow-card--red">
+          <div class="flow-num flow-num--red" aria-hidden="true">✕</div>
+          <p class="flow-title">Το επόμενο μάθημα ξεκινά από πίσω</p>
+          <p class="flow-meta">Ο καθηγητής ξαναεξηγεί. Ο μαθητής δεν βλέπει πρόοδο.</p>
+        </div>
+      </div>
+
+      <p class="section-callout">
+        Δεν φταίει το μάθημα, <strong>αλλά το κενό ανάμεσα στα μαθήματα.</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- DEMO + SAMPLES -->
+  <section class="section section--alt" id="demo">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Demo</span>
+        <h2>Δοκιμάστε το όπως ο μαθητής.</h2>
+        <p class="section-intro">Ο οδηγός και τα flashcards είναι ίδια για όλο το τμήμα. Οι καθημερινές ερωτήσεις είναι διαφορετικές για κάθε μαθητή.</p>
+      </div>
+
+      <div class="sample-grid">
+        <div class="sample" id="demo-card">
+          <div class="sample-bar"><strong>Διαδραστικό demo · Italiano A1</strong><span class="demo-score" id="demo-score" aria-live="polite">0/3</span></div>
+          <div class="sample-body">
+            <div class="dq" data-correct="ho" data-again="το «ho» (avere)"
+                 data-why="Στα ιταλικά η ηλικία λέγεται με το ρήμα avere («έχω»): Ho 25 anni, δηλαδή «έχω 25 χρόνια». Στα ελληνικά λέμε «είμαι 25», γι' αυτό το «sono» μοιάζει σωστό, αλλά δεν είναι.">
+              <p class="q"><span>Ερώτηση 1 από 3</span>Io ___ 25 anni.</p>
+              <div class="opts"><button type="button">sono</button><button type="button">ho</button><button type="button">hai</button></div>
+              <p class="fb" aria-live="polite"></p>
+            </div>
+            <div class="dq" data-correct="gli alberghi" data-again="τον πληθυντικό «gli alberghi»"
+                 data-why="Τα αρσενικά σε -o παίρνουν -i στον πληθυντικό. Στο albergo το -go γίνεται -ghi, για να μείνει ο ήχος «γκ». Το άρθρο l' γίνεται gli μπροστά από φωνήεν.">
+              <p class="q"><span>Ερώτηση 2 από 3</span>Ποιος είναι ο πληθυντικός του «l'albergo»;</p>
+              <div class="opts"><button type="button">le alberghe</button><button type="button">gli alberghi</button><button type="button">gli albergi</button></div>
+              <p class="fb" aria-live="polite"></p>
+            </div>
+            <div class="dq" data-correct="Mi dispiace" data-again="το «Mi dispiace»"
+                 data-why="«Mi dispiace» σημαίνει «λυπάμαι». Το «Mi chiamo» σημαίνει «με λένε» και το «Sto bene» «είμαι καλά».">
+              <p class="q"><span>Ερώτηση 3 από 3</span>Πώς λέμε «Λυπάμαι»;</p>
+              <div class="opts"><button type="button">Mi chiamo</button><button type="button">Mi dispiace</button><button type="button">Sto bene</button></div>
+              <p class="fb" aria-live="polite"></p>
+            </div>
+            <div class="demo-summary" id="demo-summary" aria-live="polite"></div>
+            <button type="button" class="demo-reset" id="demo-reset">Ξεκινήστε ξανά</button>
+          </div>
+        </div>
+
+        <div class="sample-stack">
+          <div class="sample">
+            <div class="sample-bar"><strong>Οδηγός μαθήματος, PDF</strong><span class="sample-tag">Δείγμα</span></div>
+            <div class="sample-body">
+              <h3>Lezione 02 · Λεξιλόγιο</h3>
+              <p class="muted">Κάθε ουσιαστικό με άρθρο και πληθυντικό</p>
+              <table class="mini-table">
+                <tr><th scope="col">Ιταλικά</th><th scope="col">Ελληνικά</th><th scope="col">Πληθυντικός</th></tr>
+                <tr><td class="it">l'indirizzo</td><td>η διεύθυνση</td><td>gli indirizzi</td></tr>
+                <tr><td class="it">l'albergo</td><td>το ξενοδοχείο</td><td>gli alberghi</td></tr>
+                <tr><td class="it">la mano</td><td>το χέρι</td><td>le mani</td></tr>
+              </table>
+              <div class="verb-box"><strong>avere</strong> · io ho · tu hai · lui/lei ha<br>Quanti anni hai? Ho 25 anni.</div>
+            </div>
+          </div>
+
+          <div class="sample">
+            <div class="sample-bar"><strong>Αναφορά για τον καθηγητή</strong><span class="sample-tag">Δείγμα</span></div>
+            <div class="sample-body">
+              <div class="report-row"><strong>Μαθητής Α</strong><span>5 από 5 ημέρες · συχνότερο λάθος: άρθρα il / lo</span></div>
+              <div class="report-row"><strong>Μαθητής Β</strong><span>3 από 5 ημέρες · συχνότερο λάθος: essere / avere</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sample-note">Ενδεικτική προσομοίωση με ύλη ιταλικών A1. Ο προγραμματισμός της επανάληψης εδώ είναι προσομοίωση, και το demo δεν αποθηκεύει τίποτα.</p>
+    </div>
+  </section>
+
+  <!-- OWNER -->
+  <section class="section" id="owner">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Για το κέντρο</span>
+        <h2>Τι κερδίζει το εκπαιδευτικό σας κέντρο.</h2>
+      </div>
+      <div class="owner-grid">
+        <div class="owner-card"><h3>Μια υπηρεσία που σας ξεχωρίζει</h3><p>Καθημερινή επανάληψη πάνω στη δική σας ύλη, ως πρόσθετη υπηρεσία του κέντρου σας.</p></div>
+        <div class="owner-card"><h3>Επαφή με τον μαθητή κάθε μέρα</h3><p>Η σχέση δεν σταματά όταν τελειώνει η ώρα του μαθήματος.</p></div>
+        <div class="owner-card"><h3>Ορατή πρόοδος</h3><p>Καταγεγραμμένη συμμετοχή και τα συχνότερα λάθη κάθε μαθητή, για να τα συζητήσετε μαζί του.</p></div>
+        <div class="owner-card"><h3>Έτοιμο υλικό μελέτης</h3><p>Οδηγός και flashcards για κάθε μάθημα, χωρίς επιπλέον προετοιμασία από τον καθηγητή.</p></div>
+      </div>
+      <p class="owner-note">Δεν υποσχόμαστε αύξηση εγγραφών ή συγκεκριμένη βελτίωση στη μάθηση. Αυτά τα μετράμε μαζί στον πιλότο.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (μαζί με «τι δεν είναι») -->
+  <section class="section section--alt" id="how-it-works">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Η υπηρεσία</span>
+        <h2>Περίπου 10 λεπτά από τον καθηγητή. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Μετά το μάθημα</h3>
+          <p>Ο καθηγητής στέλνει φωτογραφία του πίνακα και τις σελίδες που κάλυψε.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Μέσα σε 24 ώρες</h3>
+          <p>Ετοιμάζουμε και ελέγχουμε τον οδηγό του μαθήματος. Το τμήμα τον παίρνει μαζί με τα flashcards.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Κάθε πρωί</h3>
+          <p>Κάθε μαθητής παίρνει τις δικές του ερωτήσεις. Τα λάθη ξαναέρχονται μετά από 1, 3, 7 και 14 μέρες.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Κάθε εβδομάδα</h3>
+          <p>Ο καθηγητής βλέπει ποιος εξασκήθηκε και πού δυσκολεύεται κάθε μαθητής.</p>
+        </div>
+      </div>
+
+      <div class="not-row">
+        <h3>Βοηθάει τον καθηγητή, δεν τον αντικαθιστά.</h3>
+        <ul class="not-chips">
+          <li><span aria-hidden="true">✕</span>Δεν είναι νέα πλατφόρμα για τον καθηγητή</li>
+          <li><span aria-hidden="true">✕</span>Δεν βάζει βαθμούς</li>
+          <li><span aria-hidden="true">✕</span>Δεν αντιγράφει το βιβλίο σας</li>
+          <li><span aria-hidden="true">✕</span>Δεν αντικαθιστά το μάθημα</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section class="section" id="data">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Δεδομένα και υλικό</span>
+        <h2>Τα δεδομένα και το υλικό μένουν δικά σας.</h2>
+      </div>
+      <ul class="trust-list">
+        <li><strong>Το κέντρο είναι ο υπεύθυνος επεξεργασίας</strong>Εμείς επεξεργαζόμαστε τα δεδομένα μόνο για την υπηρεσία, με γραπτή σύμβαση κατά τον GDPR.</li>
+        <li><strong>Λίγα δεδομένα</strong>Όνομα, email και απαντήσεις στις ερωτήσεις. Τίποτα άλλο.</li>
+        <li><strong>Χωρίς σαρωμένες σελίδες</strong>Ο οδηγός περιέχει τη γνώση του μαθήματος, όχι σελίδες ή κείμενα από το βιβλίο.</li>
+        <li><strong>Διαγραφή στη λήξη</strong>Αν σταματήσετε, διαγράφουμε τα δεδομένα των μαθητών από τα συστήματά μας μέσα σε 30 ημέρες.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PILOT OFFER -->
+  <section class="section section--pilot" id="pilot">
+    <div class="container">
+      <div class="pilot-block">
+        <div class="pilot-content">
+          <span class="pilot-label">ΠΙΛΟΤΙΚΟ ΠΡΟΓΡΑΜΜΑ</span>
+          <h2>30 ημέρες με ένα τμήμα ενηλίκων, <span class="pilot-price">χωρίς κόστος</span>.</h2>
+          <p>2–3 ενήλικες μαθητές και ένας καθηγητής. Στο τέλος βλέπουμε μαζί τα αποτελέσματα και αποφασίζετε αν θα συνεχίσετε.</p>
+          <a href="#contact" class="btn btn-primary btn-lg">Ξεκινήστε δωρεάν</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Συχνές ερωτήσεις</span>
+        <h2>Ό,τι ρωτούν συνήθως πριν ξεκινήσουν.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Γιατί να μη χρησιμοποιήσω απλώς το ChatGPT;</summary>
+          <p>Μπορείτε, και για μεμονωμένες ασκήσεις δουλεύει. Αυτό που δεν κάνει μόνο του είναι η οργανωμένη υπηρεσία γύρω από το τμήμα σας:</p>
+          <ul>
+            <li>ασκήσεις μόνο από την ύλη που διδάχθηκε, όχι γενικές</li>
+            <li>αρχείο λαθών για κάθε μαθητή, με επανάληψη σε 1, 3, 7 και 14 μέρες</li>
+            <li>αποστολή κάθε πρωί, χωρίς να γράψει κανείς prompt</li>
+            <li>αναφορά για τον καθηγητή κάθε εβδομάδα</li>
+          </ul>
+          <p>Δεν πληρώνετε για το AI. Πληρώνετε για την υπηρεσία που το οργανώνει, ώστε να μην τη στήνει ο καθηγητής.</p>
+        </details>
+        <details>
+          <summary>Χρειάζεται εφαρμογή ή κωδικοί;</summary>
+          <p>Όχι. Ο μαθητής παίρνει email και PDF. Τα flashcards ανοίγουν και σε Anki ή Quizlet, για όποιον θέλει.</p>
+        </details>
+        <details>
+          <summary>Πόσο χρόνο θέλει από τον καθηγητή;</summary>
+          <p>Υπολογίζουμε περίπου 10 λεπτά την εβδομάδα: μια φωτογραφία του πίνακα, τις σελίδες που κάλυψε και, αν θέλει, μία γραμμή για κάθε μαθητή. Στον πιλότο το μετράμε στην πράξη.</p>
+        </details>
+        <details>
+          <summary>Ποιες γλώσσες υποστηρίζετε;</summary>
+          <p>Ξεκινάμε με τα ιταλικά. Για άλλες γλώσσες μιλάμε μετά τον πιλότο.</p>
+        </details>
+        <details>
+          <summary>Γίνεται με παιδιά ή εφήβους;</summary>
+          <p>Ο πιλότος γίνεται μόνο με ενήλικες. Τμήματα παιδιών και εφήβων σκοπεύουμε να τα υποστηρίξουμε αργότερα, αφού ελέγξουμε τι απαιτεί η προστασία των προσωπικών δεδομένων για ανηλίκους.</p>
+        </details>
+        <details>
+          <summary>Πόσο κοστίζει μετά τον πιλότο;</summary>
+          <p>Η τιμή εξαρτάται από τον αριθμό των μαθητών και συμφωνείται γραπτά πριν ξεκινήσει ο πιλότος. Έτσι ξέρετε από πριν τι θα πληρώσετε αν συνεχίσετε.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-left">
+          <span class="pill pill-sm">Επικοινωνία</span>
+          <h2>Ας δούμε αν ταιριάζει στο κέντρο σας.</h2>
+          <p>
+            Πείτε μας ποιες γλώσσες διδάσκετε και πόσα τμήματα έχετε.
+            Θα σας δείξουμε τον οδηγό και το email με υλικό από δικό σας μάθημα.
+          </p>
+          <div class="contact-links">
+            <div>
+              <small>Email</small>
+              <a href="mailto:info@falcotech.gr">info@falcotech.gr</a>
+            </div>
+            <div>
+              <small>Τηλέφωνο</small>
+              <a href="tel:+306937249206">+30 693 72 49 206</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <input type="hidden" name="page" value="kentra-glosson">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Όνομα</label>
+              <input type="text" id="name" name="name" placeholder="Γιώργος Παπαδόπουλος" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="info@kentro.gr" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="center">Εκπαιδευτικό κέντρο <span class="optional">(προαιρετικό)</span></label>
+              <input type="text" id="center" name="center" placeholder="Επωνυμία κέντρου" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="phone">Τηλέφωνο <span class="optional">(προαιρετικό)</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="690 123 4567" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Πείτε μας λίγα λόγια</label>
+            <textarea id="message" name="message" rows="4" placeholder="Π.χ. 3 τμήματα ιταλικών ενηλίκων..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Ξεκινήστε δωρεάν</button>
+          <p class="form-privacy">Χρησιμοποιούμε τα στοιχεία σας μόνο για να επικοινωνήσουμε μαζί σας. Δείτε την <a href="/privacy-policy/">Πολιτική Απορρήτου</a>.</p>
+          <p class="form-note">Απαντάμε εντός 24 ωρών. Χωρίς spam, χωρίς δεσμεύσεις.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <img src="../brand/logo-trimmed.png" alt="FalcoTech logo" class="logo-img">
+            <span><strong>Falco</strong>Tech</span>
+          </a>
+          <p>Αυτοματισμοί για μικρές<br>επιχειρήσεις και φροντιστήρια.</p>
+          <div class="footer-legal-info">
+            <p>FalcoTech I.K.E.</p>
+            <p>ΑΦΜ: 803225048</p>
+            <p>ΓΕΜΗ: <a href="https://www.businessregistry.gr/" class="footer-gemh-link" target="_blank" rel="noopener">192485001000</a></p>
+            <p>Έδρα: Μαρούσι, Αττική</p>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Σελίδες</h4>
+          <a href="#how-it-works">Η υπηρεσία</a>
+          <a href="#demo">Demo</a>
+          <a href="#owner">Για το κέντρο</a>
+          <a href="#faq">Συχνές ερωτήσεις</a>
+        </div>
+        <div class="footer-col">
+          <h4>Επικοινωνία</h4>
+          <a href="mailto:info@falcotech.gr">info@falcotech.gr</a>
+          <a href="tel:+306937249206">+30 693 72 49 206</a>
+        </div>
+        <div class="footer-col">
+          <h4>Νομικά</h4>
+          <a href="/privacy-policy/">Πολιτική Απορρήτου</a>
+          <a href="/terms/">Όροι Χρήσης</a>
+          <a href="/cookies/">Πολιτική Cookies</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 FalcoTech I.K.E. Με επιφύλαξη παντός δικαιώματος.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../speed-to-lead/script.js"></script>
+  <script>
+    // Διαδραστικό demo: τρέχει μόνο στον browser, δεν αποθηκεύει τίποτα.
+    (function () {
+      var card = document.getElementById('demo-card');
+      if (!card) return;
+      var qs = card.querySelectorAll('.dq');
+      var scoreEl = document.getElementById('demo-score');
+      var summary = document.getElementById('demo-summary');
+      var answered = 0, correct = 0, again = [];
+
+      function finish() {
+        if (answered < qs.length) return;
+        summary.innerHTML = again.length
+          ? '<strong>Στην πραγματική υπηρεσία θα ξαναβλέπατε αύριο:</strong> ' + again.join(', ') + '. Ύστερα μετά από 3, 7 και 14 μέρες, μέχρι να το μάθετε.'
+          : '<strong>Όλα σωστά.</strong> Στην πραγματική υπηρεσία, αύριο θα ερχόταν νέα ύλη από το τελευταίο μάθημα.';
+        summary.classList.add('show');
+      }
+
+      function feedback(fb, ok, right, why) {
+        fb.innerHTML = '';
+        var head = document.createElement('strong');
+        head.textContent = ok ? 'Σωστά.' : 'Όχι ακριβώς. Το σωστό είναι «' + right + '».';
+        var expl = document.createElement('span');
+        expl.className = 'why';
+        expl.textContent = 'Γιατί; ' + why;
+        fb.appendChild(head);
+        fb.appendChild(expl);
+        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+      }
+
+      qs.forEach(function (q) {
+        var right = q.getAttribute('data-correct');
+        var why = q.getAttribute('data-why');
+        var fb = q.querySelector('.fb');
+        var buttons = q.querySelectorAll('.opts button');
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            buttons.forEach(function (x) {
+              x.disabled = true;
+              if (x.textContent === right) { x.classList.add('ok'); x.setAttribute('aria-label', x.textContent + ', σωστή απάντηση'); }
+            });
+            answered++;
+            if (b.textContent === right) {
+              correct++;
+              feedback(fb, true, right, why);
+            } else {
+              b.classList.add('bad');
+              b.setAttribute('aria-label', b.textContent + ', λάθος απάντηση');
+              feedback(fb, false, right, why);
+              again.push(q.getAttribute('data-again'));
+            }
+            scoreEl.textContent = correct + '/' + qs.length;
+            finish();
+          });
+        });
+      });
+
+      document.getElementById('demo-reset').addEventListener('click', function () {
+        answered = 0; correct = 0; again = [];
+        scoreEl.textContent = '0/' + qs.length;
+        summary.classList.remove('show');
+        summary.textContent = '';
+        qs.forEach(function (q) {
+          var fb = q.querySelector('.fb');
+          fb.innerHTML = '';
+          fb.className = 'fb';
+          q.querySelectorAll('.opts button').forEach(function (x) {
+            x.disabled = false; x.classList.remove('ok', 'bad'); x.removeAttribute('aria-label');
+          });
+        });
+        var first = card.querySelector('.opts button');
+        if (first) first.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
