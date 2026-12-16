@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FalcoTech Education | Η μάθηση συνεχίζεται και μετά το μάθημα</title>
-  <meta name="description" content="Συνεχής, εξατομικευμένη εκπαιδευτική εμπειρία μεταξύ των μαθημάτων: οδηγοί μελέτης, 8 καθημερινές ερωτήσεις, δημιουργικές αποστολές και αναφορές προόδου. Για κέντρα ξένων γλωσσών.">
+  <meta name="description" content="FalcoTech Education για κέντρα ξένων γλωσσών: η δική σας διδαγμένη ύλη, 8 καθημερινές ερωτήσεις, στοχευμένη επανάληψη και έγκριση καθηγητή. Δωρεάν πιλοτικό πρόγραμμα.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +98,7 @@
     .trust-list li strong { display: block; margin-bottom: 4px; }
 
     /* Πιλότος σε μπλε */
-    .pilot-block { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid var(--accent-border); }
+    .pilot-block { background: var(--white); border: 1px solid var(--accent-border); box-shadow: none; }
     .pilot-label { background: var(--accent); color: var(--white); }
     .pilot-price { color: var(--accent); font-size: inherit; }
 
@@ -200,23 +200,11 @@
     @media(max-width:760px){.lesson-flow{grid-template-columns:1fr;gap:24px}.lesson-flow-card{padding:18px}.lesson-flow-card:nth-child(n)::after{content:'↓';position:absolute;top:auto;bottom:-25px;right:50%;transform:translateX(50%);font-size:20px}.lesson-flow-card:last-child::after{content:none}}
 
 
-    /* Shared classroom knowledge and individual learning paths */
-    .knowledge-flow{max-width:880px;margin:32px auto 0;text-align:center}
-    .knowledge-node{max-width:590px;margin:auto;padding:16px 22px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);display:grid;gap:4px}
-    .knowledge-node strong{font-size:17px;color:var(--text)}.knowledge-node span{font-size:14px;color:var(--text-secondary)}
-    .knowledge-down{color:var(--accent);font-weight:700;font-size:23px;line-height:30px}
-    .knowledge-shared{background:var(--accent-light);border-color:var(--accent-border)}
-    .knowledge-branch{height:36px;width:66.6667%;margin:0 auto;position:relative;display:flex;justify-content:space-between;align-items:end}
-    .knowledge-branch::before{content:'';position:absolute;left:0;right:0;top:17px;border-top:1px solid var(--accent)}
-    .knowledge-branch span{height:19px;border-left:1px solid var(--accent);position:relative}
-    .knowledge-branch span:nth-child(2){height:36px}
-    .knowledge-students{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .knowledge-student{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0}
-    .knowledge-student h3{margin:12px 0 6px;font-size:18px}.knowledge-student p{font-size:14px;color:var(--text-secondary);margin:0 0 14px}.knowledge-student strong{font-size:13px;color:var(--accent)}
-    .knowledge-extract-title{margin-top:48px}.knowledge-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.knowledge-categories .owner-card{padding:18px}.knowledge-categories h3{font-size:16px}.knowledge-categories p{font-size:14px;line-height:1.55}
-    @media(max-width:1024px){.knowledge-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:650px){.knowledge-students,.knowledge-categories{grid-template-columns:1fr}.knowledge-branch{height:24px;width:1px;border-left:1px solid var(--accent)}.knowledge-branch::before,.knowledge-branch span{display:none}.knowledge-student{text-align:left}.knowledge-node{padding:14px}.knowledge-extract-title{margin-top:32px}}
-
+    /* Founder story */
+    .founder-card{max-width:920px;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;background:var(--white);display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;align-items:start}
+    .founder-identity{padding-right:24px;border-right:1px solid var(--border)}.founder-initials{display:grid;place-items:center;background:var(--accent-light);color:var(--accent);border-radius:50%;width:62px;height:62px;font-weight:700;font-size:23px;margin:20px 0 12px}.founder-identity h3{font-size:18px;margin:0 0 4px}.founder-identity p{font-size:13px;color:var(--text-secondary)}
+    .founder-story h2{font-size:28px;line-height:1.2;margin:0 0 14px}.founder-story p{font-size:15px;line-height:1.7;color:var(--text-secondary);margin:0 0 12px}.founder-story p:last-child{margin-bottom:0}
+    @media(max-width:650px){.founder-card{grid-template-columns:1fr;padding:22px;gap:18px}.founder-identity{border-right:0;border-bottom:1px solid var(--border);padding:0 0 16px}.founder-story h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -258,14 +246,13 @@
         <span class="pill">FalcoTech Education · Για κέντρα ξένων γλωσσών</span>
         <h1>Η μάθηση συνεχίζεται και μετά το μάθημα.</h1>
         <p class="hero-sub">
-          <strong>Μια συνεχής, εξατομικευμένη εκπαιδευτική εμπειρία μεταξύ των μαθημάτων.</strong>
-          Ο μαθητής επαναλαμβάνει τη δική σας ύλη, δουλεύει τα προσωπικά του λάθη και ανακαλύπτει τη γλώσσα μέσα από μικρές δημιουργικές αποστολές. Εσείς κρατάτε τον παιδαγωγικό έλεγχο.
+          <strong>Ο μαθητής συνεχίζει να εξασκείται στη δική σας ύλη ανάμεσα στα μαθήματα, με 2–5 λεπτά την ημέρα στο email του.</strong> Επαναλαμβάνει όσα τον δυσκολεύουν, με μικρές ασκήσεις και δημιουργικές αποστολές. Εσείς εγκρίνετε το υλικό.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary btn-lg">Ζητήστε δωρεάν δοκιμή</a>
           <a href="#demo" class="btn btn-ghost">Δοκιμάστε το demo ↓</a>
         </div>
-        <p class="cta-note">Δωρεάν πιλοτικό πρόγραμμα 30 ημερών · Χωρίς οικονομική δέσμευση</p>
+        <p class="cta-note">Δωρεάν πιλοτικό πρόγραμμα 30 ημερών · Η νέα υπηρεσία ξεκινά πιλοτικά</p>
       </div>
 
       <div>
@@ -281,45 +268,11 @@
           </div>
         </div>
         <div class="hero-stats">
-          <div><strong>5 λεπτά</strong><span>καθημερινή εξάσκηση</span></div>
+          <div><strong>2–5 λεπτά</strong><span>καθημερινή εξάσκηση</span></div>
           <div><strong>Χωρίς εφαρμογή</strong><span>απευθείας στο email</span></div>
           <div><strong>Κάθε εβδομάδα</strong><span>αναφορά στον καθηγητή</span></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PROBLEM -->
-  <section class="section" id="problem">
-    <div class="container">
-      <div class="section-header">
-        <span class="pill pill-sm">Το πρόβλημα</span>
-        <h2>Τι γίνεται ανάμεσα σε δύο μαθήματα;</h2>
-      </div>
-
-      <div class="flow-cards">
-        <div class="flow-card">
-          <div class="flow-num">1</div>
-          <p class="flow-title">Μάθημα την Τρίτη</p>
-          <p class="flow-meta">Νέο λεξιλόγιο, νέα γραμματική.</p>
-        </div>
-        <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="flow-card">
-          <div class="flow-num">2</div>
-          <p class="flow-title">Μελέτη στο σπίτι</p>
-          <p class="flow-meta">Κάνει επανάληψη μόνος, χωρίς να ξέρει πού να εστιάσει.</p>
-        </div>
-        <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="flow-card flow-card--red">
-          <div class="flow-num flow-num--red" aria-hidden="true">✕</div>
-          <p class="flow-title">Τι θυμούνται;</p>
-          <p class="flow-meta">Ο καθηγητής το ανακαλύπτει μόνο μέσα στην τάξη.</p>
-        </div>
-      </div>
-
-      <p class="section-callout">
-        Δεν φταίει το μάθημα, <strong>αλλά το κενό ανάμεσα στα μαθήματα.</strong>
-      </p>
     </div>
   </section>
 
@@ -329,7 +282,7 @@
       <div class="section-header section-header--center">
         <span class="pill pill-sm">Demo</span>
         <h2>Δοκιμάστε το όπως ο μαθητής.</h2>
-        <p class="section-intro">Ο οδηγός PDF, η μονοσέλιδη επανάληψη, τα flashcards και τα Cornell notes (φύλλα αυτοεξέτασης) είναι κοινά για το τμήμα. Οι 8 καθημερινές ερωτήσεις προσαρμόζονται στον κάθε μαθητή.</p>
+        <p class="section-intro">Ο οδηγός PDF, η μονοσέλιδη επανάληψη, οι κάρτες λεξιλογίου και τα φύλλα αυτοεξέτασης (Cornell notes) είναι κοινά για το τμήμα. Από την ίδια εγκεκριμένη βάση γνώσεων, κάθε μαθητής λαμβάνει 8 ερωτήσεις που ταιριάζουν στις δικές του ανάγκες.</p>
       </div>
 
       <div class="sample-grid">
@@ -376,7 +329,7 @@
           </div>
 
           <div class="sample">
-            <div class="sample-bar"><strong>Αναφορά για τον καθηγητή</strong><span class="sample-tag">Δείγμα</span></div>
+            <div class="sample-bar"><strong>Αναφορά για τον καθηγητή</strong><span class="sample-tag">Εικονικοί μαθητές</span></div>
             <div class="sample-body">
               <div class="report-row"><strong>Μαθητής Α</strong><span>5 από 5 ημέρες · συχνότερο λάθος: άρθρα il / lo</span></div>
               <div class="report-row"><strong>Μαθητής Β</strong><span>3 από 5 ημέρες · συχνότερο λάθος: essere / avere</span></div>
@@ -384,7 +337,7 @@
           </div>
         </div>
       </div>
-      <p class="sample-note">Ενδεικτική προσομοίωση με ύλη ιταλικών A1. Ο προγραμματισμός της επανάληψης εδώ είναι προσομοίωση, και το demo δεν αποθηκεύει τίποτα.</p>
+      <p class="sample-note">Δείγματα από πραγματική ύλη ιταλικών A1, χωρίς προσωπικά δεδομένα. Η αναφορά είναι ενδεικτική και το demo δεν αποθηκεύει απαντήσεις.</p>
     </div>
   </section>
 
@@ -398,12 +351,12 @@
       </div>
       <div class="sample-grid mission-grid">
         <div class="mission-benefits">
-          <div class="owner-card"><h3>Μικρές ιστορίες</h3><p>Στο εστιατόριο, στο ξενοδοχείο, στην πόλη: η γλώσσα αποκτά πραγματικό πλαίσιο.</p></div>
+          <div class="owner-card"><h3>Μικρές ιστορίες</h3><p>Ο μαθητής χρησιμοποιεί τη γλώσσα σε καθημερινές καταστάσεις, στο εστιατόριο, στο ξενοδοχείο ή στην πόλη.</p></div>
           <div class="owner-card"><h3>Παιχνίδια και γρίφοι</h3><p>Σύντομες προκλήσεις 5 λεπτών, με διάλογο, επιλογές και μικρές δοκιμασίες.</p></div>
-          <div class="owner-card"><h3>Επανάληψη προηγούμενων μαθημάτων</h3><p>Το λεξιλόγιο και η γραμματική επιστρέφουν σε νέα συμφραζόμενα. Οι αποστολές εγκρίνονται μαζί με το πακέτο του μαθήματος.</p></div>
+          <div class="owner-card"><h3>Επανάληψη προηγούμενων μαθημάτων</h3><p>Λέξεις και γραμματική προηγούμενων μαθημάτων επανέρχονται σε νέους διαλόγους.</p></div>
         </div>
         <article class="sample" aria-label="Απόσπασμα πραγματικού εκπαιδευτικού email">
-          <div class="sample-bar"><strong>Ιταλικά A1 · Lezione 02</strong><span class="sample-tag">Πραγματικό δείγμα</span></div>
+          <div class="sample-bar"><strong>Ιταλικά A1 · Lezione 02</strong><span class="sample-tag">Διασκευή πραγματικού email</span></div>
           <div class="sample-body mission-email">
             <h3>🚪 Μπαίνεις ή φεύγεις;</h3>
             <p class="muted">Αποστολή 5 λεπτών · 10 Δεκεμβρίου 2026</p>
@@ -419,7 +372,7 @@
           </div>
         </article>
       </div>
-      <p class="sample-note">Προσαρμοσμένο απόσπασμα πραγματικού email προσωπικής μελέτης, χωρίς προσωπικά στοιχεία. Η αποστολή σε τμήματα και η συχνότητα θα δοκιμαστούν στο πιλοτικό πρόγραμμα.</p>
+
     </div>
   </section>
 
@@ -431,12 +384,12 @@
         <h2>Τι κερδίζει το εκπαιδευτικό σας κέντρο.</h2>
       </div>
       <div class="owner-grid">
-        <div class="owner-card"><h3>Μια υπηρεσία που σας ξεχωρίζει</h3><p>Συνεχής, εξατομικευμένη εκπαιδευτική εμπειρία πάνω στη δική σας ύλη, ως πρόσθετη υπηρεσία του κέντρου σας.</p></div>
+        <div class="owner-card"><h3>Μια υπηρεσία που σας ξεχωρίζει</h3><p>Οι μαθητές σας εξασκούνται στη δική σας ύλη και μετά το μάθημα, με μια πρόσθετη υπηρεσία του κέντρου σας.</p></div>
         <div class="owner-card"><h3>Επαφή με τον μαθητή κάθε μέρα</h3><p>Η σχέση δεν σταματά όταν τελειώνει η ώρα του μαθήματος.</p></div>
         <div class="owner-card"><h3>Ορατή πρόοδος</h3><p>Καταγεγραμμένη συμμετοχή και τα συχνότερα λάθη κάθε μαθητή, για να τα συζητήσετε μαζί του. Κάθε Δευτέρα ο μαθητής βλέπει και τη δική του πρόοδο.</p></div>
         <div class="owner-card"><h3>Έτοιμο υλικό μελέτης</h3><p>Οδηγός PDF, μονοσέλιδη επανάληψη, κάρτες και αυτοεξέταση. Η FalcoTech προετοιμάζει το υλικό, ο καθηγητής το εγκρίνει.</p></div>
       </div>
-      <p class="owner-note">Στο πιλοτικό πρόγραμμα μετράμε τη χρήση, την ανάκληση της ύλης, τον φόρτο του καθηγητή και τη γνώμη των μαθητών. Η επίδραση στις εγγραφές και τη διατήρηση μαθητών αξιολογείται σε βάθος χρόνου.</p>
+
     </div>
   </section>
 
@@ -450,15 +403,15 @@
 
       <ol class="lesson-flow" aria-label="Προτεινόμενη διαδικασία πιλοτικού προγράμματος">
         <li class="lesson-flow-card"><span class="lesson-flow-number">01</span><h3>Η διδαγμένη ύλη</h3><p>Στέλνετε επιτρεπόμενες φωτογραφίες σελίδων, πίνακα και σημειώσεων.</p></li>
-        <li class="lesson-flow-card"><span class="lesson-flow-number">02</span><h3>Οργάνωση και παραγωγή</h3><p>Η FalcoTech αναγνωρίζει την ύλη και ετοιμάζει οδηγό, κάρτες, ασκήσεις και αποστολές.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">02</span><h3>Οργάνωση και παραγωγή</h3><p>Αναγνωρίζουμε λεξιλόγιο, γραμματική, ρήματα, διαλόγους και σημειώσεις. Ελέγχουμε την πληρότητα και ετοιμάζουμε το υλικό.</p></li>
         <li class="lesson-flow-card"><span class="lesson-flow-number">03</span><h3>Έλεγχος και έγκριση</h3><p>Τριπλός έλεγχος με μοντέλα AI. Ο καθηγητής εγκρίνει το ενιαίο πακέτο.</p></li>
-        <li class="lesson-flow-card"><span class="lesson-flow-number">04</span><h3>Εγκεκριμένη τράπεζα</h3><p>Οι νέες ερωτήσεις συνδέονται με το μάθημα και τους διδαγμένους στόχους.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">04</span><h3>Εγκεκριμένη τράπεζα</h3><p>Κάθε νέα εγκεκριμένη ερώτηση συνδέεται με το μάθημα και τον διδαγμένο στόχο και εμπλουτίζει την κοινή βάση του τμήματος.</p></li>
         <li class="lesson-flow-card"><span class="lesson-flow-number">05</span><h3>Καθημερινή επανάληψη</h3><p>8 εξατομικευμένες ερωτήσεις μέσω email και 2 προτεινόμενες δημιουργικές αποστολές την εβδομάδα.</p></li>
         <li class="lesson-flow-card"><span class="lesson-flow-number">06</span><h3>Απαντήσεις και πρόοδος</h3><p>Οι δυσκολίες καθοδηγούν την επόμενη επανάληψη. Ο καθηγητής λαμβάνει εβδομαδιαία αναφορά.</p></li>
       </ol>
-      <div class="lesson-flow-feedback"><strong>↻ Η επόμενη επανάληψη προσαρμόζεται στον μαθητή.</strong><span>Τα λάθη επιστρέφουν σε διαστήματα 1, 3, 7 και 14 ημερών. Κάθε νέο μάθημα εμπλουτίζει την τράπεζα μόνο μετά την έγκριση του υλικού.</span></div>
-      <p class="section-callout">Δεν στέλνουμε γενικές ασκήσεις. Μετατρέπουμε τη δική σας διδαγμένη ύλη σε συνεχή, εξατομικευμένη εκπαιδευτική εμπειρία.</p>
-      <p class="owner-note">Προτεινόμενη ροή του πιλοτικού προγράμματος, υπό ανάπτυξη. Στόχος παραγωγής πακέτου: εντός 24 ωρών, προς επικύρωση.</p>
+      <div class="lesson-flow-feedback"><strong>↻ Η επόμενη επανάληψη προσαρμόζεται στον μαθητή.</strong><span>Τα λάθη επανέρχονται την επόμενη ημέρα και οι σωστές απαντήσεις επαναλαμβάνονται μετά από 3, 7 και 14 ημέρες.</span></div>
+      <p class="section-callout">Ίδια διδαγμένη ύλη, διαφορετική επανάληψη για κάθε μαθητή.</p>
+
 
       <div class="not-row">
         <h3>Βοηθάει τον καθηγητή, δεν τον αντικαθιστά.</h3>
@@ -469,45 +422,6 @@
           <li><span aria-hidden="true">✕</span>Δεν αντικαθιστά το μάθημα</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- LEARNING METHOD: proposed pilot design -->
-  <section class="section" id="learning-method" aria-labelledby="learning-method-title">
-    <div class="container">
-      <div class="section-header section-header--center">
-        <span class="pill pill-sm">Εξατομικευμένη μάθηση</span>
-        <h2 id="learning-method-title">Ίδια διδαγμένη ύλη. Διαφορετική επανάληψη για κάθε μαθητή.</h2>
-        <p class="section-intro">Μία κοινή βάση γνώσεων του τμήματος, με προσωπική διαδρομή μελέτης για κάθε μαθητή.</p>
-      </div>
-      <div class="knowledge-flow">
-        <div class="knowledge-node"><strong>Σαρωμένη διδαγμένη ύλη</strong><span>Επιτρεπόμενες σελίδες, πίνακας και σημειώσεις.</span></div>
-        <div class="knowledge-down" aria-hidden="true">↓</div>
-        <div class="knowledge-node"><strong>Αναλυτική εξαγωγή γνώσης</strong><span>Καταγραφή μαθησιακών στόχων, έλεγχος κάθε σελίδας και αβεβαιοτήτων.</span></div>
-        <div class="knowledge-down" aria-hidden="true">↓</div>
-        <div class="knowledge-node knowledge-shared"><strong>Κοινή εγκεκριμένη βάση γνώσεων</strong><span>Ερωτήσεις και εκπαιδευτικό υλικό μόνο από επιβεβαιωμένη ύλη, μετά από ποιοτικό έλεγχο και έγκριση καθηγητή.</span></div>
-        <div class="knowledge-branch" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="knowledge-students" aria-label="Ενδεικτικά προφίλ τριών εικονικών μαθητών">
-          <div class="knowledge-student"><span class="sample-tag">Μαθητής Α</span><h3>Άρθρα</h3><p>Περισσότερη εξάσκηση στα άρθρα.</p><strong>Προσωπικό email</strong></div>
-          <div class="knowledge-student"><span class="sample-tag">Μαθητής Β</span><h3>Ρήματα</h3><p>Επανάληψη στους τύπους που δυσκολεύουν.</p><strong>Προσωπικό email</strong></div>
-          <div class="knowledge-student"><span class="sample-tag">Μαθητής Γ</span><h3>Λεξιλόγιο</h3><p>Στοχευμένη ανάκληση λέξεων.</p><strong>Προσωπικό email</strong></div>
-        </div>
-        <p class="owner-note">Ενδεικτική προσομοίωση, όχι πραγματικά δεδομένα μαθητών. Κάθε μαθητής έχει ξεχωριστό ιστορικό απαντήσεων.</p>
-      </div>
-      <div class="section-header section-header--center knowledge-extract-title">
-        <h2>Τι εξάγουμε από κάθε μάθημα</h2>
-        <p class="section-intro">Στόχος δεν είναι μια απλή περίληψη. Είναι η συστηματική μετατροπή της διδαγμένης ύλης σε οργανωμένη, επαναχρησιμοποιήσιμη γνώση.</p>
-      </div>
-      <div class="knowledge-categories"><div class="owner-card"><h3>Λεξιλόγιο</h3><p>Λέξεις, μεταφράσεις, άρθρα, γένος και πληθυντικός.</p></div>
-        <div class="owner-card"><h3>Ρήματα</h3><p>Απαρέμφατα, κλίσεις και μόνο οι διδαγμένοι χρόνοι και τύποι.</p></div>
-        <div class="owner-card"><h3>Γραμματική</h3><p>Κανόνες και πρωτότυπα παραδείγματα.</p></div>
-        <div class="owner-card"><h3>Εκφράσεις και διάλογοι</h3><p>Χρήση σε επικοινωνιακές καταστάσεις.</p></div>
-        <div class="owner-card"><h3>Ασκήσεις και σημειώσεις</h3><p>Μαθησιακοί στόχοι, σημειώσεις πίνακα και διορθώσεις.</p></div>
-        <div class="owner-card"><h3>Έλεγχος πληρότητας</h3><p>Έλεγχος ανά σελίδα, πίνακες και καταγραφή αβεβαιοτήτων. Τα αμφίβολα στοιχεία παραμένουν εκτός μέχρι να διευκρινιστούν.</p></div>
-        <div class="owner-card"><h3>Τράπεζα ερωτήσεων</h3><p>Νέες πρωτότυπες ερωτήσεις ανά μάθημα και στόχο.</p></div>
-        <div class="owner-card"><h3>Δημιουργικές αποστολές</h3><p>Πρακτικά σενάρια εξάσκησης με ήδη διδαγμένη ύλη.</p></div></div>
-      <p class="section-callout">Κάθε νέο μάθημα εμπλουτίζει την κοινή βάση. Οι απαντήσεις του κάθε μαθητή καθορίζουν τη δική του επανάληψη.</p>
-      <p class="owner-note">Προτεινόμενη μεθοδολογία του πιλοτικού προγράμματος, υπό ανάπτυξη. Η πληρότητα εξαγωγής και η ποιότητα του παραγόμενου υλικού θα αξιολογηθούν με πραγματική διδαγμένη ύλη.</p>
     </div>
   </section>
 
@@ -522,22 +436,22 @@
       <div class="sample-grid">
         <div class="mission-benefits">
           <div class="owner-card"><h3>1. Στέλνει τη διδαγμένη ύλη</h3><p>Πίνακας, σημειώσεις ή επιτρεπόμενες σελίδες. Εκτίμηση: 2 λεπτά ανά μάθημα.</p></div>
-          <div class="owner-card"><h3>2. Εγκρίνει το ενιαίο πακέτο</h3><p>Λαμβάνει τον οδηγό, τις ασκήσεις, τις απαντήσεις και τις δημιουργικές αποστολές με τις λύσεις τους. Απαντά «Εγκρίνω» ή ζητά διορθώσεις μέσω email. Εκτίμηση: 5 έως 10 λεπτά ανά μάθημα, προς επικύρωση.</p></div>
+          <div class="owner-card"><h3>2. Εγκρίνει το ενιαίο πακέτο</h3><p>Λαμβάνει τον οδηγό, τις ασκήσεις, τις απαντήσεις και τις δημιουργικές αποστολές με τις λύσεις τους. Απαντά «Εγκρίνω» ή ζητά διορθώσεις μέσω email. Εκτίμηση: 5 έως 10 λεπτά ανά μάθημα.</p></div>
           <div class="owner-card"><h3>3. Διαβάζει την εβδομαδιαία αναφορά</h3><p>Βλέπει συμμετοχή και συχνές δυσκολίες. Εκτίμηση: 2 λεπτά ανά εβδομάδα.</p></div>
         </div>
         <div class="sample">
-          <div class="sample-bar"><strong>Τι αναλαμβάνει η FalcoTech</strong><span class="sample-tag">Υπηρεσία</span></div>
+          <div class="sample-bar"><strong>Τι περιλαμβάνει η υπηρεσία</strong><span class="sample-tag">Υπηρεσία</span></div>
           <div class="sample-body">
             <ul class="service-list">
-              <li>Οδηγό PDF και μονοσέλιδη επανάληψη</li>
-              <li>Flashcards και Cornell notes</li>
-              <li>Τράπεζα ασκήσεων και λύσεις</li>
+              <li>Οδηγός PDF και μονοσέλιδη επανάληψη</li>
+              <li>Κάρτες λεξιλογίου και φύλλα αυτοεξέτασης (Cornell notes)</li>
+              <li>Τράπεζα ασκήσεων και λύσεων</li>
               <li>Δημιουργικές αποστολές</li>
-              <li>Τριπλό έλεγχο με μοντέλα AI</li>
+              <li>Τριπλός έλεγχος με μοντέλα AI</li>
               <li>Εξατομίκευση, αποστολές email και καταγραφή απαντήσεων</li>
               <li>Εβδομαδιαίες αναφορές</li>
             </ul>
-            <div class="verb-box"><strong>Αρχική εκτίμηση ανά τμήμα</strong><div class="teacher-time"><div><strong>9–14′</strong><span>1 μάθημα την εβδομάδα</span></div><div><strong>16–26′</strong><span>2 μαθήματα την εβδομάδα</span></div></div><small>Οι χρόνοι δεν αποτελούν εγγύηση. Μετράμε και τον έλεγχο των δημιουργικών αποστολών και τυχόν επανεγκρίσεις.</small></div>
+            <div class="verb-box"><strong>Αρχική εκτίμηση ανά τμήμα</strong><div class="teacher-time"><div><strong>9–14′</strong><span>1 μάθημα την εβδομάδα</span></div><div><strong>16–26′</strong><span>2 μαθήματα την εβδομάδα</span></div></div><small>Περιλαμβάνονται η αποστολή ύλης, η έγκριση και η εβδομαδιαία αναφορά.</small></div>
           </div>
         </div>
       </div>
@@ -551,7 +465,7 @@
       <div class="section-header section-header--center">
         <span class="pill pill-sm">Ποιότητα και ανθρώπινη εποπτεία</span>
         <h2>Τριπλός έλεγχος με πολλαπλά μοντέλα AI.</h2>
-        <p class="section-intro">Η προτεινόμενη διαδικασία ποιοτικού ελέγχου στο πιλοτικό πρόγραμμα περιορίζει τον κίνδυνο λαθών πριν το υλικό φτάσει στον καθηγητή.</p>
+        <p class="section-intro">Πριν φτάσει στον καθηγητή, το υλικό περνά από τρία διαφορετικά στάδια ελέγχου.</p>
       </div>
       <div class="quality-grid">
         <div class="owner-card"><h3>01 · Γλωσσική ορθότητα</h3><p>Γραμματική, συντακτικό, λεξιλόγιο και μεταφράσεις.</p></div>
@@ -559,7 +473,7 @@
         <div class="owner-card"><h3>03 · Εκπαιδευτικός έλεγχος</h3><p>Συνέπεια ερωτήσεων και λύσεων, επίπεδο και διδαγμένη ύλη.</p></div>
         <div class="owner-card"><h3>04 · Έγκριση καθηγητή</h3><p>Ο καθηγητής εγκρίνει κάθε νέο πακέτο στο πιλοτικό πρόγραμμα. Οι καθημερινές αποστολές χρησιμοποιούν μόνο εγκεκριμένο υλικό.</p></div>
       </div>
-      <p class="owner-note">Δεν υποσχόμαστε μηδενικά λάθη. Καταγράφουμε την αξιοπιστία και τον χρόνο ελέγχου. Ελαφρύτερη ή δειγματοληπτική έγκριση μπορεί να εξεταστεί μετά την επικύρωση, σε συμφωνία με το κέντρο.</p>
+
     </div>
   </section>
 
@@ -579,6 +493,26 @@
     </div>
   </section>
 
+  <!-- FOUNDER -->
+  <section class="section" id="founder">
+    <div class="container">
+      <article class="founder-card">
+        <div class="founder-identity">
+          <span class="pill pill-sm">Ο ιδρυτής</span>
+          <div class="founder-initials" aria-hidden="true">ΜΡ</div>
+          <h3>Μιχάλης Ρίζος</h3>
+          <p>Ιδρυτής FalcoTech Ι.Κ.Ε.</p>
+        </div>
+        <div class="founder-story">
+          <h2>Το έφτιαξα πρώτα για εμένα.</h2>
+          <p>Είμαι στέλεχος χρηματοοικονομικών και ανάλυσης δεδομένων, με πάνω από 10 χρόνια εμπειρίας σε δεδομένα, αναφορές και αυτοματισμούς.</p>
+          <p>Ως μαθητής ιταλικών A1, έβλεπα πόσα ξεχνούσα ανάμεσα στα εβδομαδιαία μαθήματα. Ξεκίνησα λοιπόν να φτιάχνω ένα σύστημα που οργανώνει τις σημειώσεις μου και μου στέλνει καθημερινά στο email λίγες στοχευμένες ερωτήσεις, για να δουλεύω όσα με δυσκολεύουν.</p>
+          <p>Από αυτή την προσωπική ανάγκη γεννήθηκε το FalcoTech Education: να έχει κάθε μαθητής την ίδια υποστήριξη, χωρίς να επιβαρύνεται ο καθηγητής με καθημερινή προετοιμασία ασκήσεων.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- PILOT OFFER -->
   <section class="section section--pilot" id="pilot">
     <div class="container">
@@ -586,7 +520,7 @@
         <div class="pilot-content">
           <span class="pilot-label">ΠΙΛΟΤΙΚΟ ΠΡΟΓΡΑΜΜΑ</span>
           <h2>30 ημέρες με ένα τμήμα ενηλίκων, <span class="pilot-price">χωρίς κόστος</span>.</h2>
-          <p>Αρχικά ένα τμήμα ιταλικών A1, 2–3 ενήλικες μαθητές και ένας καθηγητής. Αξιολογούμε τη συμμετοχή, την ανάκληση μετά από 7 ημέρες, τον συνολικό χρόνο καθηγητή και τις εντυπώσεις των συμμετεχόντων. Η τιμή μετά τη δοκιμή συμφωνείται γραπτά πριν ξεκινήσουμε.</p>
+          <p>Ξεκινάμε με ένα τμήμα ιταλικών A1, 2–3 ενήλικες μαθητές και έναν καθηγητή. Μετράμε συμμετοχή, ανάκληση της ύλης και χρόνο καθηγητή. Η έναρξη γίνεται μετά την τεχνική δοκιμή και τη γραπτή συμφωνία. Η τιμή τυχόν συνέχισης συμφωνείται από πριν.</p>
           <a href="#contact" class="btn btn-primary btn-lg">Ζητήστε δωρεάν δοκιμή</a>
         </div>
       </div>
@@ -618,15 +552,11 @@
         </details>
         <details>
           <summary>Πόσο χρόνο θέλει από τον καθηγητή;</summary>
-          <p>Εκτιμούμε 9 έως 14 λεπτά ανά τμήμα την εβδομάδα για ένα μάθημα ή 16 έως 26 για δύο. Ο καθηγητής στέλνει την ύλη, εγκρίνει το πακέτο (μαζί με τις δημιουργικές αποστολές και τις λύσεις τους) και βλέπει την αναφορά. Δεν υπάρχει καθημερινή έγκριση. Μετράμε τον πραγματικό συνολικό χρόνο στο πιλοτικό πρόγραμμα.</p>
+          <p>Η αρχική εκτίμηση είναι 9–14 λεπτά την εβδομάδα ανά τμήμα για ένα μάθημα ή 16–26 για δύο. Μία έγκριση ανά νέο πακέτο, μαζί με τις δημιουργικές αποστολές και τις λύσεις τους, όχι ανά email. Αν αλλάξει υλικό, ζητάμε νέα έγκριση.</p>
         </details>
         <details>
           <summary>Τι γίνεται αν το AI κάνει λάθος;</summary>
-          <p>Προβλέπουμε τριπλό ποιοτικό έλεγχο με πολλαπλά μοντέλα AI και υποχρεωτική έγκριση του νέου πακέτου από τον καθηγητή στο πιλοτικό πρόγραμμα. Καταγράφουμε τα λάθη και τις διορθώσεις. Δεν εγγυόμαστε μηδενικά λάθη.</p>
-        </details>
-        <details>
-          <summary>Ποιος εγκρίνει τις δημιουργικές αποστολές;</summary>
-          <p>Οι δύο προτεινόμενες αποστολές της εβδομάδας και οι λύσεις τους περιλαμβάνονται στα ίδια πακέτα μαθήματος. Δεν χρειάζεται ξεχωριστή καθημερινή έγκριση. Αν αλλάξει υλικό, ζητάμε νέα έγκριση.</p>
+          <p>Δεν εγγυόμαστε μηδενικά λάθη. Γι’ αυτό προβλέπουμε τριπλό έλεγχο με πολλαπλά μοντέλα AI και έγκριση κάθε νέου πακέτου από τον καθηγητή. Καταγράφουμε τις διορθώσεις ώστε το υλικό να βελτιώνεται.</p>
         </details>
         <details>
           <summary>Ποιες γλώσσες υποστηρίζετε;</summary>
