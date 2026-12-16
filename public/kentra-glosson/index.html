@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../brand/favicon-180.png">
   <link rel="stylesheet" href="../style.css">
@@ -205,6 +205,67 @@
     .founder-identity{padding-right:24px;border-right:1px solid var(--border)}.founder-initials{display:grid;place-items:center;background:var(--accent-light);color:var(--accent);border-radius:50%;width:62px;height:62px;font-weight:700;font-size:23px;margin:20px 0 12px}.founder-identity h3{font-size:18px;margin:0 0 4px}.founder-identity p{font-size:13px;color:var(--text-secondary)}
     .founder-story h2{font-size:28px;line-height:1.2;margin:0 0 14px}.founder-story p{font-size:15px;line-height:1.7;color:var(--text-secondary);margin:0 0 12px}.founder-story p:last-child{margin-bottom:0}
     @media(max-width:650px){.founder-card{grid-template-columns:1fr;padding:22px;gap:18px}.founder-identity{border-right:0;border-bottom:1px solid var(--border);padding:0 0 16px}.founder-story h2{font-size:24px}}
+
+    /* Education editorial identity — scoped to this page. */
+    :root {
+      --bg:#FAF9F6; --bg-alt:#F1EFE9; --surface:#FFFEFB; --white:#FFFFFF;
+      --text:#1E293B; --text-secondary:#454B50; --text-muted:#666C70;
+      --primary:#1B365D; --accent:#1B365D; --accent-light:#EDEFE9; --accent-border:#C7CCCA;
+      --border:#D8D5CC; --border-hover:#A8ABA6; --radius:6px; --radius-lg:8px; --radius-full:6px;
+      --heading:'Noto Serif',Georgia,'Times New Roman',serif; --section-gap:76px;
+    }
+    html{scroll-behavior:auto;scroll-padding-top:80px}
+    body{background:var(--bg);color:var(--text-secondary)}
+    main, main *{animation:none!important;transition:none!important}
+    .fade-up,.fade-up.visible{opacity:1!important;transform:none!important;transition:none!important}
+    .nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+    .nav-cta,.btn-primary{background:var(--primary)!important;border-color:var(--primary)}
+    .btn-primary:hover,.nav-cta:hover{background:#142743!important;border-color:#142743;transform:none;box-shadow:none}
+    .btn-ghost{padding-left:0;text-decoration:underline;text-underline-offset:4px}
+    .hero{background:var(--bg);padding:112px 0 64px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+    .editorial-kicker{font-size:13px;font-weight:600;letter-spacing:.015em;color:var(--accent);margin-bottom:20px}
+    .hero h1{font-family:var(--heading);font-size:clamp(34px,4.4vw,54px);font-weight:500;line-height:1.15;letter-spacing:-.025em;max-width:660px}
+    .hero-sub{font-size:17px;line-height:1.75}.hero-sub strong{font-weight:600}
+    .section-header h2,.contact-left h2,.founder-story h2,.pilot-block h2{font-family:var(--heading);font-size:clamp(27px,3vw,39px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
+    .section-header--center{text-align:left}.section-header--center h2,.section-header--center .section-intro{margin-left:0;margin-right:0}
+    .section-header h2{max-width:780px}.section-intro{max-width:740px;font-size:16px;line-height:1.7}
+    .section{border-top:1px solid var(--border)}.section--alt{background:var(--bg-alt)}
+    .sample{background:var(--surface);border:1px solid var(--border);box-shadow:none}.sample-bar{background:transparent}
+    .sample-tag{border:0;background:transparent;color:var(--text-muted);font-weight:500;padding:0;letter-spacing:0;white-space:normal;text-align:right}
+    .document-figure{margin:0;min-width:0}.document-figure a{display:block;background:var(--white);border:1px solid var(--border);padding:12px;box-shadow:0 6px 20px rgba(40,38,28,.10)}
+    .document-figure img{display:block;width:100%;height:auto}.document-figure figcaption{font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:12px}
+    .hero-document{max-width:370px;margin:0 auto 24px}.hero-document a{padding:10px}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0}
+    .hero-stats div{padding:12px 0 0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0}
+    .hero-stats strong{font-size:14px;display:block}.hero-stats span{font-size:12px;display:block;margin-left:0}
+    .sample-grid{gap:40px}.sample-stack{gap:30px}
+    .editorial-report{border-top:1px solid var(--border);padding-top:16px}.editorial-report h3{font-size:16px;margin-bottom:6px}.report-caption{font-size:12px;color:var(--text-muted);margin-bottom:10px}
+    .owner-grid,.quality-grid,.trust-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 42px}
+    .owner-card,.trust-list li{background:transparent;border:0;border-top:1px solid var(--border-hover);border-radius:0;padding:16px 0 0;box-shadow:none}
+    .owner-card h3,.trust-list li strong{font-family:var(--heading);font-size:19px;line-height:1.35;font-weight:600;margin-bottom:8px;color:var(--text)}
+    .owner-card p,.trust-list li{font-size:15px;line-height:1.7;color:var(--text-secondary)}
+    .mission-benefits{gap:24px}.mission-email .verb-box,.verb-box,.demo-summary{background:#F2F1EB;border-color:var(--border)}
+    .lesson-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:24px}
+    .lesson-flow-card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;background:transparent;border:0;border-top:1px solid var(--border-hover);border-radius:0;padding:20px 0}
+    .lesson-flow-number{grid-row:1 / 3;display:block;width:auto;height:auto;background:none;border-radius:0;margin:0;font-family:var(--heading);font-size:25px;line-height:1.2;font-weight:500;color:var(--accent)}
+    .lesson-flow-card h3{font-size:17px;line-height:1.35;margin:0 0 6px}.lesson-flow-card p{font-size:15px;line-height:1.65}
+    .lesson-flow-card:nth-child(n)::after{content:none;display:none}
+    .lesson-flow-feedback{background:none;border:0;border-top:1px solid var(--border-hover);border-radius:0;padding:18px 0 0;font-size:15px}
+    .not-row{text-align:left}.not-chips{justify-content:flex-start}.not-chips li{border:0;background:none;padding:0 14px 0 0;border-radius:0}
+    .founder-card{background:none;border:0;border-radius:0;padding:0;max-width:none;grid-template-columns:210px minmax(0,1fr);gap:42px}
+    .founder-initials{border:1px solid var(--border);background:var(--bg-alt);font-family:var(--heading);margin:0 0 12px}
+    .founder-story p{font-size:16px;line-height:1.8}
+    .pilot-block{background:var(--surface);border:1px solid var(--border-hover);border-radius:8px;max-width:850px;padding:48px;box-shadow:none;text-align:left}
+    .pilot-block h2{margin-bottom:16px}.pilot-block .pilot-kicker{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:12px}.pilot-price{font-size:inherit;color:var(--accent)}
+    .faq{max-width:none;gap:0}.faq details{border:0;border-top:1px solid var(--border);background:none;border-radius:0;padding:17px 0}.faq details:last-child{border-bottom:1px solid var(--border)}
+    .contact-form{background:var(--surface);border-radius:8px}.field input,.field textarea{border-radius:6px}.field input:focus,.field textarea:focus{box-shadow:0 0 0 2px var(--accent-border)}
+    .footer{background:#1E293B;color:#DDDCD7}.footer-brand>p,.footer-legal-info p,.footer-col a,.footer-bottom p{color:#DDDCD7}.footer-legal-info,.footer-bottom{border-color:#5E6773}
+    @media(max-width:1024px){.hero-grid{gap:36px}.nav-links a{padding:6px 7px;font-size:13px}}
+    @media(max-width:880px){.nav-links{display:none}.nav-mobile-toggle{display:flex}}
+    @media(max-width:768px){:root{--section-gap:48px}.hero{padding:94px 0 44px}.hero-grid,.sample-grid{grid-template-columns:1fr;gap:26px}.hero-document{max-width:330px;margin-bottom:16px}.hero-actions{align-items:flex-start;justify-content:flex-start}.hero-stats{gap:14px}.owner-grid,.quality-grid,.trust-list,.lesson-flow{grid-template-columns:1fr;gap:18px}.owner-card,.trust-list li{padding:12px 0 0}.lesson-flow-card{padding:16px 0}.founder-card{grid-template-columns:1fr;gap:24px}.founder-identity{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--border)}.pilot-block{padding:28px 20px}.document-figure a{padding:8px}.report-row{font-size:13px}.contact-links{display:flex}}
+    @media(max-width:480px){.hero h1{font-size:34px}.hero-actions .btn-lg{padding:12px 18px;font-size:14px}.hero-stats{grid-template-columns:1fr;gap:10px}.hero-stats div{padding:8px 0 0}.hero-stats span{display:inline;margin-left:6px}.hero-stats strong{display:inline}.section-header h2{font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -224,7 +285,7 @@
         <a href="#faq">Συχνές ερωτήσεις</a>
         <a href="#contact" class="nav-cta">Επικοινωνία</a>
       </div>
-      <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Μενού">
+      <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Μενού" aria-controls="mobile-menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -243,7 +304,7 @@
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill">FalcoTech Education · Για κέντρα ξένων γλωσσών</span>
+        <p class="editorial-kicker">FalcoTech Education <span>·</span> Για κέντρα ξένων γλωσσών</p>
         <h1>Η μάθηση συνεχίζεται και μετά το μάθημα.</h1>
         <p class="hero-sub">
           <strong>Ο μαθητής συνεχίζει να εξασκείται στη δική σας ύλη ανάμεσα στα μαθήματα, με 2–5 λεπτά την ημέρα στο email του.</strong> Επαναλαμβάνει όσα τον δυσκολεύουν, με μικρές ασκήσεις και δημιουργικές αποστολές. Εσείς εγκρίνετε το υλικό.
@@ -256,17 +317,12 @@
       </div>
 
       <div>
-        <div class="sample" aria-label="Δείγμα καθημερινού email">
-          <div class="sample-bar"><strong>Η καθημερινή επανάληψη · 07:30</strong><span class="sample-tag">Δείγμα</span></div>
-          <div class="sample-body">
-            <h3>Buongiorno!</h3>
-            <p class="muted">Ιταλικά A1 · Μάθημα 02 · 8 ερωτήσεις</p>
-            <ol class="q-list">
-              <li>Συμπλήρωσε: Io ___ 25 anni. (avere)</li>
-              <li class="q-again">Ποιος είναι ο πληθυντικός του «l'albergo»;<small>Επανάληψη προηγούμενου λάθους</small></li>
-            </ol>
-          </div>
-        </div>
+        <figure class="document-figure hero-document">
+          <a href="./samples/daily-email-excerpt.webp" target="_blank" rel="noopener" aria-label="Μεγέθυνση αποσπάσματος ημερήσιου email">
+            <img src="./samples/daily-email-excerpt.webp" width="641" height="705" alt="Πέντε πραγματικές ερωτήσεις από το δείγμα ημερήσιου email της Lezione 02, με επιλογές απαντήσεων." fetchpriority="high" decoding="async">
+          </a>
+          <figcaption>Από το δείγμα ημερήσιου email · Ιταλικά A1</figcaption>
+        </figure>
         <div class="hero-stats">
           <div><strong>2–5 λεπτά</strong><span>καθημερινή εξάσκηση</span></div>
           <div><strong>Χωρίς εφαρμογή</strong><span>απευθείας στο email</span></div>
@@ -280,7 +336,6 @@
   <section class="section section--alt" id="demo">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Demo</span>
         <h2>Δοκιμάστε το όπως ο μαθητής.</h2>
         <p class="section-intro">Ο οδηγός PDF, η μονοσέλιδη επανάληψη, οι κάρτες λεξιλογίου και τα φύλλα αυτοεξέτασης (Cornell notes) είναι κοινά για το τμήμα. Από την ίδια εγκεκριμένη βάση γνώσεων, κάθε μαθητής λαμβάνει 8 ερωτήσεις που ταιριάζουν στις δικές του ανάγκες.</p>
       </div>
@@ -313,31 +368,22 @@
         </div>
 
         <div class="sample-stack">
-          <div class="sample">
-            <div class="sample-bar"><strong>Οδηγός μαθήματος, PDF</strong><span class="sample-tag">Δείγμα</span></div>
-            <div class="sample-body">
-              <h3>Lezione 02 · Λεξιλόγιο</h3>
-              <p class="muted">Κάθε ουσιαστικό με άρθρο και πληθυντικό</p>
-              <table class="mini-table">
-                <tr><th scope="col">Ιταλικά</th><th scope="col">Ελληνικά</th><th scope="col">Πληθυντικός</th></tr>
-                <tr><td class="it">l'indirizzo</td><td>η διεύθυνση</td><td>gli indirizzi</td></tr>
-                <tr><td class="it">l'albergo</td><td>το ξενοδοχείο</td><td>gli alberghi</td></tr>
-                <tr><td class="it">la mano</td><td>το χέρι</td><td>le mani</td></tr>
-              </table>
-              <div class="verb-box"><strong>avere</strong> · io ho · tu hai · lui/lei ha<br>Quanti anni hai? Ho 25 anni.</div>
-            </div>
-          </div>
+          <figure class="document-figure guide-document">
+            <a href="./samples/lesson-02-excerpt.webp" target="_blank" rel="noopener" aria-label="Μεγέθυνση αποσπάσματος μονοσέλιδης επανάληψης">
+              <img src="./samples/lesson-02-excerpt.webp" width="1175" height="544" alt="Απόσπασμα της πραγματικής μονοσέλιδης επανάληψης Lezione 02 με λεξιλόγιο και γραμματική." loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>Μονοσέλιδη επανάληψη</strong> · Lezione 02. Πατήστε την εικόνα για μεγέθυνση.</figcaption>
+          </figure>
 
-          <div class="sample">
-            <div class="sample-bar"><strong>Αναφορά για τον καθηγητή</strong><span class="sample-tag">Εικονικοί μαθητές</span></div>
-            <div class="sample-body">
-              <div class="report-row"><strong>Μαθητής Α</strong><span>5 από 5 ημέρες · συχνότερο λάθος: άρθρα il / lo</span></div>
-              <div class="report-row"><strong>Μαθητής Β</strong><span>3 από 5 ημέρες · συχνότερο λάθος: essere / avere</span></div>
-            </div>
+          <div class="editorial-report">
+            <h3>Εβδομαδιαία αναφορά για τον καθηγητή</h3>
+            <p class="report-caption">Ενδεικτικά προφίλ, όχι πραγματικά δεδομένα μαθητών.</p>
+            <div class="report-row"><strong>Μαθητής Α</strong><span>5 από 5 ημέρες · άρθρα il / lo</span></div>
+            <div class="report-row"><strong>Μαθητής Β</strong><span>3 από 5 ημέρες · essere / avere</span></div>
           </div>
         </div>
       </div>
-      <p class="sample-note">Δείγματα από πραγματική ύλη ιταλικών A1, χωρίς προσωπικά δεδομένα. Η αναφορά είναι ενδεικτική και το demo δεν αποθηκεύει απαντήσεις.</p>
+      <p class="sample-note">Αποσπάσματα από τα PDF παρουσίασης, με πραγματική διδαγμένη ύλη ιταλικών A1 και χωρίς προσωπικά δεδομένα. Το demo δεν αποθηκεύει απαντήσεις.</p>
     </div>
   </section>
 
@@ -345,7 +391,6 @@
   <section class="section" id="missions">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Δημιουργικές αποστολές μάθησης</span>
         <h2>Η επανάληψη γίνεται μικρή περιπέτεια.</h2>
         <p class="section-intro">Εκτός από τις 8 καθημερινές ερωτήσεις, προτείνουμε δύο σύντομες αποστολές την εβδομάδα, με χιούμορ, διαλόγους και σενάρια από την καθημερινή ζωή. Όλες βασίζονται σε ύλη που έχει ήδη διδαχθεί.</p>
       </div>
@@ -380,7 +425,6 @@
   <section class="section" id="owner">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Για το κέντρο</span>
         <h2>Τι κερδίζει το εκπαιδευτικό σας κέντρο.</h2>
       </div>
       <div class="owner-grid">
@@ -397,7 +441,6 @@
   <section class="section section--alt" id="how-it-works">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Η υπηρεσία</span>
         <h2>Από τη διδαγμένη ύλη στην καθημερινή επανάληψη.</h2>
       </div>
 
@@ -429,7 +472,6 @@
   <section class="section" id="teacher">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Ο ρόλος του καθηγητή</span>
         <h2>Τρεις ενέργειες. Όλα τα υπόλοιπα στη FalcoTech.</h2>
         <p class="section-intro">Ο καθηγητής δεν δημιουργεί ασκήσεις, δεν στέλνει καθημερινά email και δεν χρειάζεται να μάθει νέα πλατφόρμα.</p>
       </div>
@@ -463,7 +505,6 @@
   <section class="section section--alt" id="quality">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Ποιότητα και ανθρώπινη εποπτεία</span>
         <h2>Τριπλός έλεγχος με πολλαπλά μοντέλα AI.</h2>
         <p class="section-intro">Πριν φτάσει στον καθηγητή, το υλικό περνά από τρία διαφορετικά στάδια ελέγχου.</p>
       </div>
@@ -481,7 +522,6 @@
   <section class="section" id="data">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Δεδομένα και υλικό</span>
         <h2>Τα δεδομένα και το υλικό μένουν δικά σας.</h2>
       </div>
       <ul class="trust-list">
@@ -498,7 +538,6 @@
     <div class="container">
       <article class="founder-card">
         <div class="founder-identity">
-          <span class="pill pill-sm">Ο ιδρυτής</span>
           <div class="founder-initials" aria-hidden="true">ΜΡ</div>
           <h3>Μιχάλης Ρίζος</h3>
           <p>Ιδρυτής FalcoTech Ι.Κ.Ε.</p>
@@ -518,7 +557,7 @@
     <div class="container">
       <div class="pilot-block">
         <div class="pilot-content">
-          <span class="pilot-label">ΠΙΛΟΤΙΚΟ ΠΡΟΓΡΑΜΜΑ</span>
+          <p class="editorial-kicker pilot-kicker">Πιλοτικό πρόγραμμα</p>
           <h2>30 ημέρες με ένα τμήμα ενηλίκων, <span class="pilot-price">χωρίς κόστος</span>.</h2>
           <p>Ξεκινάμε με ένα τμήμα ιταλικών A1, 2–3 ενήλικες μαθητές και έναν καθηγητή. Μετράμε συμμετοχή, ανάκληση της ύλης και χρόνο καθηγητή. Η έναρξη γίνεται μετά την τεχνική δοκιμή και τη γραπτή συμφωνία. Η τιμή τυχόν συνέχισης συμφωνείται από πριν.</p>
           <a href="#contact" class="btn btn-primary btn-lg">Ζητήστε δωρεάν δοκιμή</a>
@@ -531,7 +570,6 @@
   <section class="section section--alt" id="faq">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="pill pill-sm">Συχνές ερωτήσεις</span>
         <h2>Ό,τι ρωτούν συνήθως πριν ξεκινήσουν.</h2>
       </div>
       <div class="faq">
@@ -579,7 +617,6 @@
     <div class="container">
       <div class="contact-layout">
         <div class="contact-left">
-          <span class="pill pill-sm">Επικοινωνία</span>
           <h2>Ας δούμε αν ταιριάζει στο κέντρο σας.</h2>
           <p>
             Πείτε μας ποιες γλώσσες διδάσκετε και πόσα τμήματα έχετε.
@@ -674,7 +711,7 @@
     </div>
   </footer>
 
-  <script src="../speed-to-lead/script.js"></script>
+  <script src="./education.js"></script>
   <script>
     // Διαδραστικό demo: τρέχει μόνο στον browser, δεν αποθηκεύει τίποτα.
     (function () {
