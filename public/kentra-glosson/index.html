@@ -266,6 +266,14 @@
     @media(max-width:768px){:root{--section-gap:48px}.hero{padding:94px 0 44px}.hero-grid,.sample-grid{grid-template-columns:1fr;gap:26px}.hero-document{max-width:330px;margin-bottom:16px}.hero-actions{align-items:flex-start;justify-content:flex-start}.hero-stats{gap:14px}.owner-grid,.quality-grid,.trust-list,.lesson-flow{grid-template-columns:1fr;gap:18px}.owner-card,.trust-list li{padding:12px 0 0}.lesson-flow-card{padding:16px 0}.founder-card{grid-template-columns:1fr;gap:24px}.founder-identity{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--border)}.pilot-block{padding:28px 20px}.document-figure a{padding:8px}.report-row{font-size:13px}.contact-links{display:flex}}
     @media(max-width:480px){.hero h1{font-size:34px}.hero-actions .btn-lg{padding:12px 18px;font-size:14px}.hero-stats{grid-template-columns:1fr;gap:10px}.hero-stats div{padding:8px 0 0}.hero-stats span{display:inline;margin-left:6px}.hero-stats strong{display:inline}.section-header h2{font-size:28px}}
 
+
+    /* Local interactive learning demo; same editorial palette as the page. */
+    .play-demo [hidden]{display:none!important}.play-progress{height:5px;background:#E6E3DA;overflow:hidden;border-radius:4px;margin-bottom:12px}.play-progress>span{display:block;width:0;height:100%;background:#2D5A27}
+    .play-step,.play-type{font-size:12px;color:var(--text-muted);line-height:1.5}.play-type{color:#2D5A27;margin:15px 0 7px;font-weight:600}.play-demo h3{font-family:var(--heading);font-size:24px;font-weight:600;line-height:1.3;margin:0 0 10px}.play-demo #play-story{font-size:15px;line-height:1.65;margin-bottom:18px}.play-question{font-family:var(--heading);font-weight:600;font-size:23px;color:var(--text);margin-bottom:16px}
+    .play-answers{display:grid;gap:8px}.play-option{font:500 16px var(--font);text-align:left;padding:13px 15px;border:1px solid var(--border-hover);border-radius:6px;background:var(--white);color:var(--text);cursor:pointer}.play-option:hover:not(:disabled){border-color:var(--accent);background:#F1EFE9}.play-option:disabled{cursor:default}
+    .play-input{display:flex;flex-wrap:wrap;gap:8px}.play-input input{font:16px var(--font);flex:1;min-width:120px;padding:12px;border:1px solid var(--border-hover);border-radius:6px;background:var(--white);color:var(--text)}
+    .play-feedback{margin-top:14px;padding:0;line-height:1.65;font-size:14px}.play-feedback:empty{display:none}.play-feedback strong{display:block;margin-bottom:4px;color:inherit}.play-feedback:not(:empty){border-radius:6px;padding:12px}.play-demo .is-correct{background:#EAF1E6;border-color:#95B58C;color:#285225}.play-demo .is-wrong{background:#F9ECE7;border-color:#D7A28E;color:#843B28}.play-next{margin-top:14px;width:100%}#play-finish p{margin:12px 0;font-size:15px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -307,7 +315,7 @@
         <p class="editorial-kicker">FalcoTech Education <span>·</span> Για κέντρα ξένων γλωσσών</p>
         <h1>Η μάθηση συνεχίζεται και μετά το μάθημα.</h1>
         <p class="hero-sub">
-          <strong>Ο μαθητής συνεχίζει να εξασκείται στη δική σας ύλη ανάμεσα στα μαθήματα, με 5–10 λεπτά την ημέρα, ξεκινώντας από το email του.</strong> Επαναλαμβάνει όσα τον δυσκολεύουν, με μικρές ασκήσεις και δημιουργικές αποστολές. Εσείς εγκρίνετε το υλικό.
+          <strong>Ο μαθητής συνεχίζει να εξασκείται στη δική σας ύλη ανάμεσα στα μαθήματα, με 5–10 λεπτά την ημέρα, ξεκινώντας από το email του.</strong> Επαναλαμβάνει όσα τον δυσκολεύουν με μικρές ιστορίες, διαλόγους, παιχνίδια και δημιουργικές αποστολές. Εσείς εγκρίνετε το υλικό.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary btn-lg">Ζητήστε δωρεάν δοκιμή</a>
@@ -341,29 +349,27 @@
       </div>
 
       <div class="sample-grid">
-        <div class="sample" id="demo-card">
-          <div class="sample-bar"><strong>Διαδραστικό demo · Italiano A1</strong><span class="demo-score" id="demo-score" aria-live="polite">0/3</span></div>
+        <div class="sample play-demo" id="demo-card">
+          <div class="sample-bar"><strong>Μικρή περιπέτεια · Italiano A1</strong><span class="demo-score" id="demo-score" aria-live="polite">0/3</span></div>
           <div class="sample-body">
-            <div class="dq" data-correct="ho" data-again="το «ho» (avere)"
-                 data-why="Στα ιταλικά η ηλικία λέγεται με το ρήμα avere («έχω»): Ho 25 anni, δηλαδή «έχω 25 χρόνια». Στα ελληνικά λέμε «είμαι 25», γι' αυτό το «sono» μοιάζει σωστό, αλλά δεν είναι.">
-              <p class="q"><span>Ερώτηση 1 από 3</span>Io ___ 25 anni.</p>
-              <div class="opts"><button type="button">sono</button><button type="button">ho</button><button type="button">hai</button></div>
-              <p class="fb" aria-live="polite"></p>
+            <div class="play-progress" role="progressbar" aria-label="Πρόοδος" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span></span></div>
+            <p class="play-step" id="play-step">Δοκιμασία 1 από 3</p>
+            <div id="play-content">
+              <p class="play-type" id="play-type">Πολλαπλή επιλογή</p>
+              <h3 id="play-title" tabindex="-1">Ο αστυνομικός στη Ρώμη</h3>
+              <p id="play-story">Ένας αστυνομικός σε ρωτάει πόσο χρονών είσαι. Μην του πεις ότι «είσαι» 25 χρόνια!</p>
+              <p class="play-question" id="play-question" lang="it">Io ___ 25 anni.</p>
+              <div id="play-answers" class="play-answers"></div>
+              <div id="play-feedback" class="play-feedback" role="status" aria-live="polite"></div>
+              <button type="button" class="btn btn-primary play-next" id="play-next" hidden>Επόμενη δοκιμασία →</button>
             </div>
-            <div class="dq" data-correct="gli alberghi" data-again="τον πληθυντικό «gli alberghi»"
-                 data-why="Τα αρσενικά σε -o συνήθως παίρνουν -i στον πληθυντικό. Εδώ, στο albergo, το -go γίνεται -ghi, για να μείνει ο ήχος «γκ». Το άρθρο l' γίνεται gli μπροστά από φωνήεν.">
-              <p class="q"><span>Ερώτηση 2 από 3</span>Ποιος είναι ο πληθυντικός του «l'albergo»;</p>
-              <div class="opts"><button type="button">le alberghe</button><button type="button">gli alberghi</button><button type="button">gli albergi</button></div>
-              <p class="fb" aria-live="polite"></p>
+            <div id="play-finish" hidden>
+              <h3 tabindex="-1" id="play-finish-title">Missione compiuta!</h3>
+              <p id="play-result"></p>
+              <p id="play-review"></p>
+              <button type="button" class="btn btn-outline" id="demo-reset">Παίξε ξανά</button>
             </div>
-            <div class="dq" data-correct="Mi dispiace" data-again="το «Mi dispiace»"
-                 data-why="«Mi dispiace» σημαίνει «λυπάμαι». Το «Mi chiamo» σημαίνει «με λένε» και το «Sto bene» «είμαι καλά».">
-              <p class="q"><span>Ερώτηση 3 από 3</span>Πώς λέμε «Λυπάμαι»;</p>
-              <div class="opts"><button type="button">Mi chiamo</button><button type="button">Mi dispiace</button><button type="button">Sto bene</button></div>
-              <p class="fb" aria-live="polite"></p>
-            </div>
-            <div class="demo-summary" id="demo-summary" aria-live="polite"></div>
-            <button type="button" class="demo-reset" id="demo-reset">Ξεκινήστε ξανά</button>
+            <noscript>Ενεργοποιήστε JavaScript για να δοκιμάσετε τις ασκήσεις.</noscript>
           </div>
         </div>
 
@@ -383,7 +389,7 @@
           </div>
         </div>
       </div>
-      <p class="sample-note">Αποσπάσματα από τα PDF παρουσίασης, με πραγματική διδαγμένη ύλη ιταλικών A1 και χωρίς προσωπικά δεδομένα. Το διαδραστικό demo δείχνει έναν από τους τύπους ασκήσεων και δεν αποθηκεύει απαντήσεις.</p>
+      <p class="sample-note">Αποσπάσματα από τα PDF παρουσίασης, με πραγματική διδαγμένη ύλη ιταλικών A1 και χωρίς προσωπικά δεδομένα. Η μικρή περιπέτεια είναι ενδεικτικό διαδραστικό demo με πρωτότυπα σενάρια, δεν αποθηκεύει απαντήσεις.</p>
     </div>
   </section>
 
@@ -392,7 +398,7 @@
     <div class="container">
       <div class="section-header section-header--center">
         <h2>Η επανάληψη γίνεται μικρή περιπέτεια.</h2>
-        <p class="section-intro">Εκτός από τις 8 καθημερινές ερωτήσεις, προτείνουμε δύο σύντομες αποστολές την εβδομάδα, με χιούμορ, διαλόγους και σενάρια από την καθημερινή ζωή. Όλες βασίζονται σε ύλη που έχει ήδη διδαχθεί.</p>
+        <p class="section-intro">Η καθημερινή εξάσκηση δεν είναι διαγώνισμα. Μικρές ιστορίες, επιλογές, διάλογοι, κενά και γρίφοι κάνουν τη διδαγμένη ύλη μέρος μιας περιπέτειας. Επιπλέον, προτείνουμε δύο δημιουργικές αποστολές την εβδομάδα. Κάθε δραστηριότητα συνδέεται με συγκεκριμένο μαθησιακό στόχο.</p>
       </div>
       <div class="sample-grid mission-grid">
         <div class="mission-benefits">
@@ -713,78 +719,38 @@
 
   <script src="./education.js"></script>
   <script>
-    // Διαδραστικό demo: τρέχει μόνο στον browser, δεν αποθηκεύει τίποτα.
-    (function () {
-      var card = document.getElementById('demo-card');
-      if (!card) return;
-      var qs = card.querySelectorAll('.dq');
-      var scoreEl = document.getElementById('demo-score');
-      var summary = document.getElementById('demo-summary');
-      var answered = 0, correct = 0, again = [];
-
-      function finish() {
-        if (answered < qs.length) return;
-        summary.innerHTML = again.length
-          ? '<strong>Στην πραγματική υπηρεσία θα ξαναβλέπατε αύριο:</strong> ' + again.join(', ') + '. Ύστερα μετά από 3, 7 και 14 μέρες, μέχρι να το μάθετε.'
-          : '<strong>Όλα σωστά.</strong> Στην πραγματική υπηρεσία, αύριο θα ερχόταν νέα ύλη από το τελευταίο μάθημα.';
-        summary.classList.add('show');
+    // Fictional, local-only demo. No student data or network requests.
+    (() => {
+      const tasks = [
+        {type:"choice",label:"Πολλαπλή επιλογή",title:"Ο αστυνομικός στη Ρώμη",story:"Ένας αστυνομικός σε ρωτάει πόσο χρονών είσαι. Μην του πεις ότι «είσαι» 25 χρόνια!",question:"Io ___ 25 anni.",options:["sono","ho","hai"],accepted:["ho"],why:"Στα ιταλικά η ηλικία εκφράζεται με avere: Ho 25 anni. Έχω 25 χρόνια!",review:"avere — έκφραση ηλικίας"},
+        {type:"text",label:"Συμπλήρωση κενού",title:"Το ξενοδοχείο των διδύμων",story:"Ο ιδιοκτήτης έχει δύο ξενοδοχεία. Στην ταμπέλα του όμως λείπει ο πληθυντικός. Βοήθησέ τον!",question:"l’albergo → ___",accepted:["gli alberghi"],why:"Ο πληθυντικός είναι gli alberghi. Το h διατηρεί τον σκληρό ήχο του g.",review:"άρθρο και πληθυντικός του albergo"},
+        {type:"choice",label:"Διάλογος",title:"Η τελευταία μπουκιά",story:"Βγαίνεις από το εστιατόριο μετά από ένα υπέροχο δείπνο. Τι εύχεσαι στον σερβιτόρο για την υπόλοιπη βραδιά;",question:"___!",options:["Buona serata","Buongiorno","Mi chiamo"],accepted:["Buona serata"],why:"Buona serata! είναι ευχή για την υπόλοιπη βραδιά, συχνά όταν φεύγουμε.",review:"ευχές και χαιρετισμοί"}
+      ];
+      const get = id => document.getElementById(id);
+      const answers=get("play-answers"), feedback=get("play-feedback"), next=get("play-next"), progress=document.querySelector(".play-progress");
+      let index=0, correct=0, locked=false, review=[];
+      const normalize = s => s.normalize("NFC").trim().replace(/\s+/gu," ").toLocaleLowerCase("it");
+      function render(focus=false){
+        const q=tasks[index]; locked=false; answers.replaceChildren(); feedback.textContent=""; feedback.className="play-feedback"; next.hidden=true;
+        get("play-step").textContent="Δοκιμασία "+(index+1)+" από "+tasks.length;
+        get("play-type").textContent=q.label;get("play-title").textContent=q.title;get("play-story").textContent=q.story;get("play-question").textContent=q.question;
+        if(q.type==="choice"){
+          q.options.forEach(value=>{const btn=document.createElement("button");btn.type="button";btn.className="play-option";btn.lang="it";btn.textContent=value;btn.addEventListener("click",()=>submit(value,btn));answers.append(btn);});
+        }else{
+          const form=document.createElement("form"),input=document.createElement("input"),btn=document.createElement("button");form.className="play-input";input.type="text";input.required=true;input.lang="it";input.placeholder="Γράψε την απάντηση";input.setAttribute("aria-label","Η απάντησή σου στα ιταλικά");input.autocomplete="off";input.spellcheck=false;input.maxLength=80;btn.type="submit";btn.className="btn btn-primary";btn.textContent="Έλεγχος";form.append(input,btn);form.addEventListener("submit",e=>{e.preventDefault();if(input.value.trim())submit(input.value,input)});answers.append(form);
+        }
+        if(focus)get("play-title").focus();
       }
-
-      function feedback(fb, ok, right, why) {
-        fb.innerHTML = '';
-        var head = document.createElement('strong');
-        head.textContent = ok ? 'Σωστά.' : 'Όχι ακριβώς. Το σωστό είναι «' + right + '».';
-        var expl = document.createElement('span');
-        expl.className = 'why';
-        expl.textContent = 'Γιατί; ' + why;
-        fb.appendChild(head);
-        fb.appendChild(expl);
-        fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+      function submit(value,el){
+        if(locked)return;locked=true;const q=tasks[index],ok=q.accepted.some(x=>normalize(x)===normalize(value));
+        if(ok)correct++;else review.push(q.review);
+        answers.querySelectorAll("button,input").forEach(x=>{x.disabled=true;if(x.tagName==="BUTTON"&&q.type==="choice"&&q.accepted.includes(x.textContent))x.classList.add("is-correct");});
+        if(!ok)el.classList.add("is-wrong");else el.classList.add("is-correct");
+        const head=document.createElement("strong"),explanation=document.createElement("p");head.textContent=ok?"Bravissimo!":"Attenzione! Σωστό: "+q.accepted[0];explanation.textContent=q.why;feedback.append(head,explanation);feedback.classList.add(ok?"is-correct":"is-wrong");
+        progress.setAttribute("aria-valuenow",String(index+1));progress.firstElementChild.style.width=((index+1)/tasks.length*100)+"%";get("demo-score").textContent=correct+"/"+tasks.length;next.textContent=index===tasks.length-1?"Δες την πρόοδό σου →":"Επόμενη δοκιμασία →";next.hidden=false;
       }
-
-      qs.forEach(function (q) {
-        var right = q.getAttribute('data-correct');
-        var why = q.getAttribute('data-why');
-        var fb = q.querySelector('.fb');
-        var buttons = q.querySelectorAll('.opts button');
-        buttons.forEach(function (b) {
-          b.addEventListener('click', function () {
-            buttons.forEach(function (x) {
-              x.disabled = true;
-              if (x.textContent === right) { x.classList.add('ok'); x.setAttribute('aria-label', x.textContent + ', σωστή απάντηση'); }
-            });
-            answered++;
-            if (b.textContent === right) {
-              correct++;
-              feedback(fb, true, right, why);
-            } else {
-              b.classList.add('bad');
-              b.setAttribute('aria-label', b.textContent + ', λάθος απάντηση');
-              feedback(fb, false, right, why);
-              again.push(q.getAttribute('data-again'));
-            }
-            scoreEl.textContent = correct + '/' + qs.length;
-            finish();
-          });
-        });
-      });
-
-      document.getElementById('demo-reset').addEventListener('click', function () {
-        answered = 0; correct = 0; again = [];
-        scoreEl.textContent = '0/' + qs.length;
-        summary.classList.remove('show');
-        summary.textContent = '';
-        qs.forEach(function (q) {
-          var fb = q.querySelector('.fb');
-          fb.innerHTML = '';
-          fb.className = 'fb';
-          q.querySelectorAll('.opts button').forEach(function (x) {
-            x.disabled = false; x.classList.remove('ok', 'bad'); x.removeAttribute('aria-label');
-          });
-        });
-        var first = card.querySelector('.opts button');
-        if (first) first.focus();
-      });
+      next.addEventListener("click",()=>{if(!locked)return;if(++index<tasks.length){render(true);return;}get("play-content").hidden=true;get("play-step").textContent="Η περιπέτεια ολοκληρώθηκε";get("play-finish").hidden=false;get("play-result").textContent="Σωστές απαντήσεις: "+correct+" από "+tasks.length+".";get("play-review").textContent=review.length?"Στην πραγματική υπηρεσία θα ξαναδούλευες αύριο: "+review.join(" · ")+".":"Στην πραγματική υπηρεσία οι στόχοι θα επανέρχονταν μετά από 3, 7 και 14 ημέρες.";get("play-finish-title").focus();});
+      get("demo-reset").addEventListener("click",()=>{index=correct=0;review=[];progress.setAttribute("aria-valuenow","0");progress.firstElementChild.style.width="0%";get("demo-score").textContent="0/"+tasks.length;get("play-finish").hidden=true;get("play-content").hidden=false;render(true);});render();
     })();
   </script>
 </body>
