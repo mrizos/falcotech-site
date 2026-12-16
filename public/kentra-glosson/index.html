@@ -189,7 +189,17 @@
     @media (max-width: 359px) {
       .owner-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+    /* Lesson-to-learning flow */
+    .lesson-flow{list-style:none;padding:0;margin:32px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;counter-reset:none}
+    .lesson-flow-card{position:relative;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;min-width:0}
+    .lesson-flow-number{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--accent-light);color:var(--accent);border-radius:50%;font-weight:700;font-size:13px;margin-bottom:12px}
+    .lesson-flow-card h3{font-size:17px;margin:0 0 8px;line-height:1.35}.lesson-flow-card p{font-size:14px;line-height:1.6;margin:0;color:var(--text-secondary)}
+    .lesson-flow-card:nth-child(1)::after,.lesson-flow-card:nth-child(2)::after,.lesson-flow-card:nth-child(4)::after,.lesson-flow-card:nth-child(5)::after{content:'→';position:absolute;right:-25px;top:45%;color:var(--accent);font-size:22px;font-weight:600}
+    .lesson-flow-feedback{border:1px solid var(--accent-border);background:var(--accent-light);padding:16px 20px;border-radius:var(--radius);display:grid;gap:4px;color:var(--text);font-size:14px}.lesson-flow-feedback strong{color:var(--accent)}
+    @media(max-width:760px){.lesson-flow{grid-template-columns:1fr;gap:24px}.lesson-flow-card{padding:18px}.lesson-flow-card:nth-child(n)::after{content:'↓';position:absolute;top:auto;bottom:-25px;right:50%;transform:translateX(50%);font-size:20px}.lesson-flow-card:last-child::after{content:none}}
+
+</style>
 </head>
 <body>
 
@@ -417,31 +427,20 @@
     <div class="container">
       <div class="section-header section-header--center">
         <span class="pill pill-sm">Η υπηρεσία</span>
-        <h2>Ο καθηγητής εγκρίνει το υλικό. Εμείς οργανώνουμε την επανάληψη.</h2>
+        <h2>Από τη διδαγμένη ύλη στην καθημερινή επανάληψη.</h2>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Μετά το μάθημα</h3>
-          <p>Ο καθηγητής στέλνει την ύλη που διδάχθηκε: φωτογραφίες του πίνακα και επιτρεπόμενων σελίδων ή σημειώσεις, χωρίς προσωπικά στοιχεία μαθητών.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Μέσα σε 24 ώρες</h3>
-          <p>Στόχος μας είναι να ετοιμάσουμε εντός 24 ωρών ένα ενιαίο πακέτο: οδηγό, κάρτες, φύλλο αυτοεξέτασης, ασκήσεις και δημιουργικές αποστολές με λύσεις. Ο καθηγητής το εγκρίνει πριν αποσταλεί.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Κάθε πρωί</h3>
-          <p>Ο μαθητής λαμβάνει ένα email με 8 εγκεκριμένες ερωτήσεις από τη νέα ύλη, παλαιότερα μαθήματα και τα προσωπικά του λάθη. Απαντά μέσω συνδέσμου. Οι δυσκολίες επανέρχονται με πρόγραμμα 1, 3, 7 και 14 ημερών.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>Κάθε εβδομάδα</h3>
-          <p>Ο καθηγητής λαμβάνει εβδομαδιαία αναφορά συμμετοχής και δυσκολιών. Προτείνουμε επίσης 2 δημιουργικές αποστολές την εβδομάδα από ήδη εγκεκριμένο υλικό.</p>
-        </div>
-      </div>
+      <ol class="lesson-flow" aria-label="Προτεινόμενη διαδικασία πιλοτικού προγράμματος">
+        <li class="lesson-flow-card"><span class="lesson-flow-number">01</span><h3>Η διδαγμένη ύλη</h3><p>Στέλνετε επιτρεπόμενες φωτογραφίες σελίδων, πίνακα και σημειώσεων.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">02</span><h3>Οργάνωση και παραγωγή</h3><p>Η FalcoTech αναγνωρίζει την ύλη και ετοιμάζει οδηγό, κάρτες, ασκήσεις και αποστολές.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">03</span><h3>Έλεγχος και έγκριση</h3><p>Τριπλός έλεγχος με μοντέλα AI. Ο καθηγητής εγκρίνει το ενιαίο πακέτο.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">04</span><h3>Εγκεκριμένη τράπεζα</h3><p>Οι νέες ερωτήσεις συνδέονται με το μάθημα και τους διδαγμένους στόχους.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">05</span><h3>Καθημερινή επανάληψη</h3><p>8 εξατομικευμένες ερωτήσεις μέσω email και 2 προτεινόμενες δημιουργικές αποστολές την εβδομάδα.</p></li>
+        <li class="lesson-flow-card"><span class="lesson-flow-number">06</span><h3>Απαντήσεις και πρόοδος</h3><p>Οι δυσκολίες καθοδηγούν την επόμενη επανάληψη. Ο καθηγητής λαμβάνει εβδομαδιαία αναφορά.</p></li>
+      </ol>
+      <div class="lesson-flow-feedback"><strong>↻ Η επόμενη επανάληψη προσαρμόζεται στον μαθητή.</strong><span>Τα λάθη επιστρέφουν σε διαστήματα 1, 3, 7 και 14 ημερών. Κάθε νέο μάθημα εμπλουτίζει την τράπεζα μόνο μετά την έγκριση του υλικού.</span></div>
+      <p class="section-callout">Δεν στέλνουμε γενικές ασκήσεις. Μετατρέπουμε τη δική σας διδαγμένη ύλη σε συνεχή, εξατομικευμένη εκπαιδευτική εμπειρία.</p>
+      <p class="owner-note">Προτεινόμενη ροή του πιλοτικού προγράμματος, υπό ανάπτυξη. Στόχος παραγωγής πακέτου: εντός 24 ωρών, προς επικύρωση.</p>
 
       <div class="not-row">
         <h3>Βοηθάει τον καθηγητή, δεν τον αντικαθιστά.</h3>
