@@ -199,6 +199,24 @@
     .lesson-flow-feedback{border:1px solid var(--accent-border);background:var(--accent-light);padding:16px 20px;border-radius:var(--radius);display:grid;gap:4px;color:var(--text);font-size:14px}.lesson-flow-feedback strong{color:var(--accent)}
     @media(max-width:760px){.lesson-flow{grid-template-columns:1fr;gap:24px}.lesson-flow-card{padding:18px}.lesson-flow-card:nth-child(n)::after{content:'↓';position:absolute;top:auto;bottom:-25px;right:50%;transform:translateX(50%);font-size:20px}.lesson-flow-card:last-child::after{content:none}}
 
+
+    /* Shared classroom knowledge and individual learning paths */
+    .knowledge-flow{max-width:880px;margin:32px auto 0;text-align:center}
+    .knowledge-node{max-width:590px;margin:auto;padding:16px 22px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);display:grid;gap:4px}
+    .knowledge-node strong{font-size:17px;color:var(--text)}.knowledge-node span{font-size:14px;color:var(--text-secondary)}
+    .knowledge-down{color:var(--accent);font-weight:700;font-size:23px;line-height:30px}
+    .knowledge-shared{background:var(--accent-light);border-color:var(--accent-border)}
+    .knowledge-branch{height:36px;width:66.6667%;margin:0 auto;position:relative;display:flex;justify-content:space-between;align-items:end}
+    .knowledge-branch::before{content:'';position:absolute;left:0;right:0;top:17px;border-top:1px solid var(--accent)}
+    .knowledge-branch span{height:19px;border-left:1px solid var(--accent);position:relative}
+    .knowledge-branch span:nth-child(2){height:36px}
+    .knowledge-students{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .knowledge-student{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0}
+    .knowledge-student h3{margin:12px 0 6px;font-size:18px}.knowledge-student p{font-size:14px;color:var(--text-secondary);margin:0 0 14px}.knowledge-student strong{font-size:13px;color:var(--accent)}
+    .knowledge-extract-title{margin-top:48px}.knowledge-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.knowledge-categories .owner-card{padding:18px}.knowledge-categories h3{font-size:16px}.knowledge-categories p{font-size:14px;line-height:1.55}
+    @media(max-width:1024px){.knowledge-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.knowledge-students,.knowledge-categories{grid-template-columns:1fr}.knowledge-branch{height:24px;width:1px;border-left:1px solid var(--accent)}.knowledge-branch::before,.knowledge-branch span{display:none}.knowledge-student{text-align:left}.knowledge-node{padding:14px}.knowledge-extract-title{margin-top:32px}}
+
 </style>
 </head>
 <body>
@@ -451,6 +469,45 @@
           <li><span aria-hidden="true">✕</span>Δεν αντικαθιστά το μάθημα</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- LEARNING METHOD: proposed pilot design -->
+  <section class="section" id="learning-method" aria-labelledby="learning-method-title">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="pill pill-sm">Εξατομικευμένη μάθηση</span>
+        <h2 id="learning-method-title">Ίδια διδαγμένη ύλη. Διαφορετική επανάληψη για κάθε μαθητή.</h2>
+        <p class="section-intro">Μία κοινή βάση γνώσεων του τμήματος, με προσωπική διαδρομή μελέτης για κάθε μαθητή.</p>
+      </div>
+      <div class="knowledge-flow">
+        <div class="knowledge-node"><strong>Σαρωμένη διδαγμένη ύλη</strong><span>Επιτρεπόμενες σελίδες, πίνακας και σημειώσεις.</span></div>
+        <div class="knowledge-down" aria-hidden="true">↓</div>
+        <div class="knowledge-node"><strong>Αναλυτική εξαγωγή γνώσης</strong><span>Καταγραφή μαθησιακών στόχων, έλεγχος κάθε σελίδας και αβεβαιοτήτων.</span></div>
+        <div class="knowledge-down" aria-hidden="true">↓</div>
+        <div class="knowledge-node knowledge-shared"><strong>Κοινή εγκεκριμένη βάση γνώσεων</strong><span>Ερωτήσεις και εκπαιδευτικό υλικό μόνο από επιβεβαιωμένη ύλη, μετά από ποιοτικό έλεγχο και έγκριση καθηγητή.</span></div>
+        <div class="knowledge-branch" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="knowledge-students" aria-label="Ενδεικτικά προφίλ τριών εικονικών μαθητών">
+          <div class="knowledge-student"><span class="sample-tag">Μαθητής Α</span><h3>Άρθρα</h3><p>Περισσότερη εξάσκηση στα άρθρα.</p><strong>Προσωπικό email</strong></div>
+          <div class="knowledge-student"><span class="sample-tag">Μαθητής Β</span><h3>Ρήματα</h3><p>Επανάληψη στους τύπους που δυσκολεύουν.</p><strong>Προσωπικό email</strong></div>
+          <div class="knowledge-student"><span class="sample-tag">Μαθητής Γ</span><h3>Λεξιλόγιο</h3><p>Στοχευμένη ανάκληση λέξεων.</p><strong>Προσωπικό email</strong></div>
+        </div>
+        <p class="owner-note">Ενδεικτική προσομοίωση, όχι πραγματικά δεδομένα μαθητών. Κάθε μαθητής έχει ξεχωριστό ιστορικό απαντήσεων.</p>
+      </div>
+      <div class="section-header section-header--center knowledge-extract-title">
+        <h2>Τι εξάγουμε από κάθε μάθημα</h2>
+        <p class="section-intro">Στόχος δεν είναι μια απλή περίληψη. Είναι η συστηματική μετατροπή της διδαγμένης ύλης σε οργανωμένη, επαναχρησιμοποιήσιμη γνώση.</p>
+      </div>
+      <div class="knowledge-categories"><div class="owner-card"><h3>Λεξιλόγιο</h3><p>Λέξεις, μεταφράσεις, άρθρα, γένος και πληθυντικός.</p></div>
+        <div class="owner-card"><h3>Ρήματα</h3><p>Απαρέμφατα, κλίσεις και μόνο οι διδαγμένοι χρόνοι και τύποι.</p></div>
+        <div class="owner-card"><h3>Γραμματική</h3><p>Κανόνες και πρωτότυπα παραδείγματα.</p></div>
+        <div class="owner-card"><h3>Εκφράσεις και διάλογοι</h3><p>Χρήση σε επικοινωνιακές καταστάσεις.</p></div>
+        <div class="owner-card"><h3>Ασκήσεις και σημειώσεις</h3><p>Μαθησιακοί στόχοι, σημειώσεις πίνακα και διορθώσεις.</p></div>
+        <div class="owner-card"><h3>Έλεγχος πληρότητας</h3><p>Έλεγχος ανά σελίδα, πίνακες και καταγραφή αβεβαιοτήτων. Τα αμφίβολα στοιχεία παραμένουν εκτός μέχρι να διευκρινιστούν.</p></div>
+        <div class="owner-card"><h3>Τράπεζα ερωτήσεων</h3><p>Νέες πρωτότυπες ερωτήσεις ανά μάθημα και στόχο.</p></div>
+        <div class="owner-card"><h3>Δημιουργικές αποστολές</h3><p>Πρακτικά σενάρια εξάσκησης με ήδη διδαγμένη ύλη.</p></div></div>
+      <p class="section-callout">Κάθε νέο μάθημα εμπλουτίζει την κοινή βάση. Οι απαντήσεις του κάθε μαθητή καθορίζουν τη δική του επανάληψη.</p>
+      <p class="owner-note">Προτεινόμενη μεθοδολογία του πιλοτικού προγράμματος, υπό ανάπτυξη. Η πληρότητα εξαγωγής και η ποιότητα του παραγόμενου υλικού θα αξιολογηθούν με πραγματική διδαγμένη ύλη.</p>
     </div>
   </section>
 
